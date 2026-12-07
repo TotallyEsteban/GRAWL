@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community — GRAWL</title>
+<meta name="description" content="The GRAWL crew: callout cards, challenge board, invite QR, group chat, puller profiles, wall of fame, sponsorship and contact.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+#cv{width:100%;max-width:540px;height:auto;aspect-ratio:1;border-radius:6px;display:block;background:#1b1c1e}
+.msg{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:10px}
+.msg p{margin:0 0 10px}
+#qr{background:#fff;color:#141414;padding:14px;border-radius:6px;display:inline-block;min-height:100px;min-width:100px}
+.wall{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.p{background:#26282b;border:1px solid #3a3d41;border-radius:4px;padding:16px}
+.p .ini{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 22px "Big Shoulders Stencil Display",Impact,sans-serif;margin-bottom:8px}
+</style>
+<section class="band case"><div class="wrap">
+<h1>The crew</h1>
+<p class="lead mute">This league runs on group chats, callouts and showing up. Make a challenge card, invite your people, put your profile on the wall.</p>
+<div class="row"><a class="btn" href="#callout">Make a callout card</a><a class="btn ghost" href="#invite">Invite your crew</a><a class="btn ghost" href="#wall">Puller wall</a></div>
+</div></section>
+
+<section class="band" id="callout"><div class="wrap grid two">
+<div><h2>Callout card</h2><p>Challenge somebody to a pull at the next meetup. Make the card, share it to the group chat or your story. Keep it fun — the ref settles it on the table.</p>
+<div class="f2"><div class="field"><label for="k-you">You</label><input id="k-you" value="Marco"></div>
+<div class="field"><label for="k-them">Calling out</label><input id="k-them" value="Big Mike"></div>
+<div class="field"><label for="k-arm">Arm</label><select id="k-arm"><option>Right arm</option><option>Left arm</option><option>Both arms</option></select></div>
+<div class="field"><label for="k-fmt">Format</label><select id="k-fmt"><option>Best of 3</option><option>Best of 6 supermatch</option><option>One pull, winner takes all</option></select></div></div>
+<div class="field"><label for="k-line">Trash talk (keep it clean)</label><input id="k-line" maxlength="60" value="Load-out's over. Table's open."></div>
+<div class="field"><label for="k-when">When / where</label><input id="k-when" value="Orlando Chapter Night"></div>
+<div class="row"><button class="btn" id="k-share" type="button">Share card</button><button class="btn ghost" id="k-dl" type="button">Download image</button></div>
+<p class="sample" style="margin-top:8px">Sample names — put in your own.</p></div>
+<div><canvas id="cv" width="1080" height="1080" aria-label="Callout card preview"></canvas></div>
+</div></section>
+
+<section class="band paper" id="board"><div class="wrap grid two">
+<div><h2>Challenge board</h2><p>Want it official — ranked, refereed and on the night's card? Submit it here and the captain books it into the callout segment. Both pullers need to be members.</p></div>
+<form class="f card" name="challenge" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="challenge"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="b-you">Your name</label><input id="b-you" name="challenger" required></div>
+<div class="field"><label for="b-them">Opponent</label><input id="b-them" name="opponent" required></div>
+<div class="field"><label for="b-con">Your phone or email</label><input id="b-con" name="contact" required></div>
+<div class="field"><label for="b-arm">Arm</label><select id="b-arm" name="arm"><option>Right</option><option>Left</option><option>Both</option></select></div></div>
+<div class="field"><label for="b-ev">Event</label><input id="b-ev" name="event" placeholder="Next Orlando chapter night"></div>
+<div class="field"><label class="check"><input type="checkbox" name="agreed" required value="yes"> My opponent knows and agreed</label></div>
+<button class="btn" type="submit">Submit challenge</button></form>
+</div></section>
+
+<section class="band" id="invite"><div class="wrap grid two">
+<div><h2>Invite your crew</h2><p>Scan to join, or copy a message for the group chat. Works for your local, your venue's crew list, your gym or your shop.</p>
+<div id="qr" aria-label="QR code to join GRAWL"></div>
+<div class="row" style="margin-top:14px"><button class="btn" type="button" data-share="Join GRAWL — arm wrestling league built by stagehands. Free to join, free training kit:">Share invite link</button></div></div>
+<div><h3>Ready-to-paste messages</h3><div id="msgs"></div>
+<h3 style="margin-top:24px">Group chats</h3>
+<p>Live chatter, ride shares, who's pulling tonight.</p>
+<div class="row"><a class="btn ghost" href="#" id="chat-wa">WhatsApp group</a><a class="btn ghost" href="#" id="chat-dc">Discord server</a><a class="btn ghost" href="#" id="chat-ig">Instagram</a></div>
+<p class="small mute" style="margin-top:8px">Set your real group links in the CHAT list at the bottom of this page.</p></div>
+</div></section>
+
+<section class="band case" id="wall"><div class="wrap">
+<h2>Puller wall</h2><p class="mute">Members who put their profile up. Your crew can find you, call you out, or train with you.</p>
+<p class="sample" style="color:#a9adb2">Example profiles — replace with real members as they submit.</p>
+<div class="wall" id="wallg"></div>
+<h3 style="margin-top:32px">Wall of fame</h3>
+<p class="mute">Chapter champions, state titles and Crew Cup winners land here as the season runs. First names go up after Orlando Chapter Night #1.</p>
+</div></section>
+
+<section class="band" id="profile"><div class="wrap grid two">
+<div><h2>Put your profile on the wall</h2><p>Name, class, style and a line about you. We review before it goes up. Photos optional.</p></div>
+<form class="f card" name="puller-profile" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+<input type="hidden" name="form-name" value="puller-profile"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="w-name">Name or nickname</label><input id="w-name" name="name" required></div>
+<div class="field"><label for="w-email">Email (not shown)</label><input id="w-email" name="email" type="email" required></div>
+<div class="field"><label for="w-ch">Chapter</label><input id="w-ch" name="chapter" value="Orlando"></div>
+<div class="field"><label for="w-cl">Class</label><select id="w-cl" name="class"><option>Lightweight</option><option>Welterweight</option><option selected>Middleweight</option><option>Light heavy</option><option>Heavyweight</option><option>Super heavy</option><option>Women's</option></select></div>
+<div class="field"><label for="w-st">Style</label><select id="w-st" name="style"><option>Hook</option><option>Toproll</option><option>Press</option><option>Still figuring it out</option></select></div>
+<div class="field"><label for="w-job">Trade / crew</label><input id="w-job" name="trade" placeholder="Rigger, A1, carp, LD, not in the biz…"></div></div>
+<div class="field"><label for="w-bio">One line about you</label><input id="w-bio" name="bio" maxlength="120"></div>
+<div class="field"><label for="w-ph">Photo (optional)</label><input id="w-ph" name="photo" type="file" accept="image/*"></div>
+<button class="btn" type="submit">Submit profile</button></form>
+</div></section>
+
+<section class="band paper" id="sponsor"><div class="wrap grid two">
+<div><h2>Sponsor GRAWL</h2><p>Arm wrestling is one of the most shareable live sports there is — short, loud, close up, phone-ready. Put your brand on the table pads, the ref shirts, the supermatch or a whole chapter.</p>
+<p><b>Packages:</b> chapter title sponsor · table and pad branding · supermatch presenting partner · Crew Cup · State and Nationals · festival and car-show activations with the GRAWL table.</p></div>
+<form class="f card" name="sponsor" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="sponsor"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="s-name">Name</label><input id="s-name" name="name" required></div>
+<div class="field"><label for="s-co">Company / brand</label><input id="s-co" name="company" required></div>
+<div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" required></div>
+<div class="field"><label for="s-tier">Interest</label><select id="s-tier" name="interest"><option>Chapter sponsor</option><option>Table / pad branding</option><option>Supermatch partner</option><option>State or Nationals</option><option>Activation at my event</option></select></div></div>
+<div class="field"><label for="s-msg">Message</label><textarea id="s-msg" name="message"></textarea></div>
+<button class="btn" type="submit">Talk sponsorship</button></form>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap grid two">
+<div><h2>Contact</h2><p>Questions, press, a venue offer, a gripe about a ref call — send it here.</p></div>
+<form class="f card" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="contact"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="x-name">Name</label><input id="x-name" name="name" required></div>
+<div class="field"><label for="x-email">Email</label><input id="x-email" name="email" type="email" required></div></div>
+<div class="field"><label for="x-msg">Message</label><textarea id="x-msg" name="message" required></textarea></div>
+<button class="btn" type="submit">Send</button></form>
+</div></section>
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const CHAT={wa:"#",dc:"#",ig:"#"};
+["wa","dc","ig"].forEach(k=>{const a=document.getElementById("chat-"+k);a.href=CHAT[k];if(CHAT[k]==="#")a.addEventListener("click",e=>{e.preventDefault();toast("Group link coming soon")})});
+const $=id=>document.getElementById(id),cv=$("cv");{const q=new URLSearchParams(location.search).get("them");if(q)$("k-them").value=q.slice(0,30)}const _x=0,x=cv.getContext("2d");
+const wrap=(t,X,Y,w,lh)=>{const ws=t.split(" ");let l="";for(const w2 of ws){const tt=l+w2+" ";if(x.measureText(tt).width>w&&l){x.fillText(l,X,Y);l=w2+" ";Y+=lh}else l=tt}x.fillText(l,X,Y)};
+const draw=()=>{const F='"Big Shoulders Stencil Display", Impact, sans-serif';x.fillStyle="#1b1c1e";x.fillRect(0,0,1080,1080);
+x.strokeStyle="#2f3236";for(let i=0;i<1080;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,1080);x.moveTo(0,i);x.lineTo(1080,i);x.stroke()}
+x.fillStyle="#e2231a";x.fillRect(0,0,1080,120);x.fillRect(0,1020,1080,60);
+x.fillStyle="#fff";x.font=`800 64px ${F}`;x.fillText("GRAWL · CALLOUT",60,84);
+x.font=`800 150px ${F}`;x.fillStyle="#efece6";x.fillText(($("k-you").value||"YOU").toUpperCase().slice(0,12),60,320);
+x.fillStyle="#e2231a";x.font=`800 90px ${F}`;x.fillText("VS",60,430);
+x.fillStyle="#efece6";x.font=`800 150px ${F}`;x.fillText(($("k-them").value||"THEM").toUpperCase().slice(0,12),60,580);
+x.fillStyle="#ffb02e";x.font=`700 50px Barlow, sans-serif`;x.fillText(`${$("k-arm").value} · ${$("k-fmt").value}`,60,670);
+x.fillStyle="#efece6";x.font=`italic 600 46px Barlow, sans-serif`;wrap(`"${$("k-line").value}"`,60,770,960,58);
+x.fillStyle="#a9adb2";x.font=`600 40px Barlow, sans-serif`;x.fillText($("k-when").value,60,940);
+x.fillStyle="#fff";x.font=`700 30px Barlow, sans-serif`;x.fillText("Grip & Rig Arm Wrestling League",60,1062)};
+["k-you","k-them","k-arm","k-fmt","k-line","k-when"].forEach(i=>$(i).addEventListener("input",draw));
+document.fonts?.ready.then(draw);draw();
+const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
+$("k-share").onclick=async()=>{const b=await blob(),f=new File([b],"grawl-callout.png",{type:"image/png"}),txt=`${$("k-you").value} is calling out ${$("k-them").value} — ${$("k-arm").value}, ${$("k-fmt").value}. ${$("k-when").value}.`;
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return}catch(e){if(e.name==="AbortError")return}}copyText(txt+" "+location.origin)};
+$("k-dl").onclick=async()=>{const b=await blob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="grawl-callout.png";document.body.append(a);a.click();a.remove()};
+const join=location.origin+location.pathname.replace(/[^/]*$/,"")+"join.html";
+try{new QRCode($("qr"),{text:join,width:180,height:180,colorDark:"#1b1c1e",colorLight:"#ffffff"})}catch(e){$("qr").textContent=join}
+const M=["Yo — we started an arm wrestling league with the crew. Monthly meetups, real refs, weight classes. Free to join: "+join,
+"Who's pulling at the next chapter night? Sign up so they can build the brackets: "+join,
+"Not just strength — they've got a whole academy and an 8-week starter program. Free kit when you sign up: "+join];
+$("msgs").innerHTML=M.map((m,i)=>`<div class="msg"><p>${esc(m)}</p><button class="btn ghost" type="button" data-m="${i}">Copy</button></div>`).join("");
+$("msgs").addEventListener("click",e=>{const i=e.target.dataset.m;if(i!==undefined)copyText(M[i])});
+const P=[["Big Mike","Super heavy","Hook","Rigger · 20 yrs on the road"],["Dana","Women's middleweight","Toproll","A2 · loves a left-arm match"],["Marco","Light heavy","Press","Welder · fab shop"],["Tee","Middleweight","Hook","AV tech · callout king"]];
+$("wallg").innerHTML=P.map(p=>`<div class="p"><div class="ini">${esc(p[0][0])}</div><b>${esc(p[0])}</b><p class="small" style="margin:4px 0;color:#a9adb2">${esc(p[1])} · ${esc(p[2])}</p><p class="small" style="margin:0">${esc(p[3])}</p></div>`).join("");
+}
+</script>
+</body></html>

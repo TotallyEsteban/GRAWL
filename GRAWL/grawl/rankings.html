@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rankings — GRAWL</title>
+<meta name="description" content="Live GRAWL arm wrestling rankings by weight class and arm, with puller profiles, records, ratings and head-to-head rivalries.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+.ctl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:16px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden}.seg button{flex:1;min-height:46px;border:0;background:var(--paper);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.lb td{vertical-align:middle}.lb .rk{font:800 26px "Big Shoulders Stencil Display",Impact,sans-serif;width:56px;color:var(--mute)}.lb tr:nth-child(-n+3) .rk{color:var(--red)}
+.lb a{color:var(--ink);font-weight:700;text-decoration:none}.lb a:hover{color:var(--red-ink)}
+.podium{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px}
+.pod{background:#26282b;color:#efece6;border-radius:6px;padding:16px;border-top:5px solid var(--steel)}.pod:first-child{border-top-color:var(--red)}
+.pod b{display:block;font:800 30px "Big Shoulders Stencil Display",Impact,sans-serif}.pod a{color:#fff;text-decoration:none}
+.pf-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.av{width:88px;height:88px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 44px "Big Shoulders Stencil Display",Impact,sans-serif}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));margin:18px 0}
+.kpi{background:#26282b;border-radius:4px;padding:14px}.kpi b{display:block;font:800 34px "Big Shoulders Stencil Display",Impact,sans-serif;color:#fff}.kpi span{color:#a9adb2;font-size:14px}
+.spark{width:100%;height:120px;display:block}
+.w{color:var(--ok);font-weight:700}.l{color:var(--red-ink);font-weight:700}
+@media(max-width:600px){.podium{grid-template-columns:1fr}}
+</style>
+
+<section class="band case" id="boardhead"><div class="wrap">
+<h1>Rankings</h1>
+<p class="lead mute">Points from the last 12 months by class and arm. Ties broken by pull rating. Tap any name for their profile.</p>
+<p id="src" class="small mute" style="margin:0"></p>
+</div></section>
+
+<section class="band" id="boardsec"><div class="wrap">
+<div class="ctl">
+<div><label for="fc">Class</label><select id="fc"></select></div>
+<div><label>Arm</label><div class="seg" id="fa"><button type="button" data-a="R" aria-pressed="true">Right</button><button type="button" data-a="L" aria-pressed="false">Left</button></div></div>
+<div><label for="fq">Find a puller</label><input id="fq" type="search" placeholder="Name"></div>
+</div>
+<div class="podium" id="podium"></div>
+<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Puller</th><th>Class</th><th class="n">Points</th><th class="n">Rating</th><th class="n">W-L</th></tr></thead><tbody id="lbody"></tbody></table></div>
+<p id="empty" class="mute" hidden>No ranked pulls in this class and arm yet.</p>
+<div class="row" style="margin-top:18px"><button class="btn ghost" type="button" id="shareboard">Share this board</button><a class="btn ghost" href="leagues.html#rankings">How points work</a></div>
+</div></section>
+
+<section class="band case" id="profile" hidden><div class="wrap">
+<p><a href="#" id="back">← All rankings</a></p>
+<div class="pf-head"><div class="av" id="pav"></div><div><h1 id="pname" style="margin:0"></h1><p id="pmeta" class="mute" style="margin:4px 0 0"></p></div></div>
+<div class="kpis" id="pkpi"></div>
+<div class="grid two">
+<div><h3>Right-arm rating over time</h3><svg class="spark" id="spark" aria-label="Rating history"></svg></div>
+<div><h3>Rivalries</h3><div id="rivals"></div></div>
+</div>
+<div class="row" style="margin-top:14px"><a class="btn" id="callbtn" href="community.html#callout">Call them out</a><button class="btn ghost" type="button" id="shareprof">Share profile</button></div>
+</div></section>
+<section class="band" id="histsec" hidden><div class="wrap">
+<h2>History</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Event</th><th>Class · arm</th><th>Result</th><th class="n">Change</th></tr></thead><tbody id="hist"></tbody></table></div>
+</div></section>
+
+<script src="app.js"></script>
+<script src="rank.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);let L,P,arm=store.get("rkArm","R"),cls=store.get("rkCls","All");
+$("fc").innerHTML=["All",...GR.CLASSES].map(c=>`<option ${c===cls?"selected":""}>${c}</option>`).join("");
+const setArm=a=>{arm=a;store.set("rkArm",a);[...$("fa").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===a));draw()};
+const draw=()=>{const q=$("fq").value.trim().toLowerCase();const rows=GR.board(P,cls,arm).filter(p=>!q||p.name.toLowerCase().includes(q));
+$("empty").hidden=rows.length>0;
+$("podium").innerHTML=q?"":rows.slice(0,3).map((p,i)=>`<div class="pod"><span class="small" style="color:#a9adb2">${["1st","2nd","3rd"][i]}</span><b><a href="#p-${esc(p.id)}">${esc(p.name)}</a></b><span class="small" style="color:#a9adb2">${p.pt} pts · ${p.rt} rating · ${esc(p.rec)}</span></div>`).join("");
+$("lbody").innerHTML=rows.map((p,i)=>`<tr><td class="rk">${i+1}</td><td><a href="#p-${esc(p.id)}">${esc(p.name)}</a><br><span class="small mute">${esc(p.chapter||"")}${p.style?" · "+esc(p.style):""}</span></td><td>${esc(p.cls||"")}</td><td class="n">${p.pt}</td><td class="n">${p.rt}</td><td class="n">${esc(p.rec)}</td></tr>`).join("")};
+const profile=id=>{const p=P[id];if(!p){location.hash="";return}
+["boardhead","boardsec"].forEach(s=>$(s).hidden=true);["profile","histsec"].forEach(s=>$(s).hidden=false);scrollTo(0,0);
+$("pav").textContent=p.name[0];$("pname").textContent=p.name;$("pmeta").textContent=[p.chapter&&p.chapter+" chapter",p.cls,p.style,p.trade].filter(Boolean).join(" · ");
+const tp=Object.values(p.points).reduce((a,b)=>a+b,0);
+$("pkpi").innerHTML=[[p.rating.R,"Right rating"],[p.rating.L,"Left rating"],[`${p.wa.R}-${p.la.R}`,"Right W-L"],[`${p.wa.L}-${p.la.L}`,"Left W-L"],[tp,"Points (12 mo)"]].map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
+const pts=[1200];[...p.history].reverse().filter(h=>h.kind==="match"&&h.arm==="R").forEach(h=>pts.push(pts[pts.length-1]+h.delta));
+const sv=$("spark"),drawS=()=>{const W=sv.clientWidth,H=sv.clientHeight,mn=Math.min(...pts)-10,mx=Math.max(...pts)+10,x=i=>pts.length<2?W/2:8+i*(W-16)/(pts.length-1),y=v=>H-8-(v-mn)/(mx-mn)*(H-24);
+sv.innerHTML=`<line x1="0" x2="${W}" y1="${y(1200)}" y2="${y(1200)}" stroke="#555" stroke-dasharray="4 4"/><polyline fill="none" stroke="#e2231a" stroke-width="3" points="${pts.map((v,i)=>x(i)+","+y(v)).join(" ")}"/><circle cx="${x(pts.length-1)}" cy="${y(pts[pts.length-1])}" r="5" fill="#fff"/><text x="${Math.max(4,x(pts.length-1)-60)}" y="${Math.max(14,y(pts[pts.length-1])-10)}" fill="#efece6" font-size="13" font-family="Barlow,sans-serif">${pts[pts.length-1]}</text>`};
+drawS();window._ro&&window._ro.disconnect();window._ro=new ResizeObserver(drawS);window._ro.observe(sv);
+const rv=Object.entries(p.h2h).sort((a,b)=>(b[1].w+b[1].l)-(a[1].w+a[1].l)).slice(0,6);
+$("rivals").innerHTML=rv.length?`<table style="color:inherit"><tbody>${rv.map(([o,r])=>`<tr><td><a href="#p-${esc(o)}">${esc(GR.name(P,o))}</a></td><td class="n"><span class="w">${r.w}W</span> · <span class="l">${r.l}L</span></td></tr>`).join("")}</tbody></table>`:`<p class="mute">No head-to-head matches yet.</p>`;
+$("hist").innerHTML=p.history.slice(0,60).map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(h.event)} <span class="small mute">${esc(h.tier)}</span></td><td>${esc(h.cls)} · ${h.arm==="L"?"Left":"Right"}</td><td>${h.kind==="match"?`<span class="${h.result==="W"?"w":"l"}">${h.result==="W"?"Beat":"Lost to"}</span> ${esc(GR.name(P,h.vs))}`:`Placed ${h.place||"—"}`}</td><td class="n">${h.kind==="match"?(h.delta>0?"+":"")+h.delta+" rtg":"+"+h.pts+" pts"}</td></tr>`).join("");
+document.querySelectorAll("#hist td").forEach((c,i)=>c.dataset.l=["Date","Event","Class · arm","Result","Change"][i%5]);
+$("callbtn").href="community.html?them="+encodeURIComponent(p.name)+"#callout";document.title=p.name+" — GRAWL"};
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith("p-")&&P)profile(h.slice(2));else{["boardhead","boardsec"].forEach(s=>$(s).hidden=false);["profile","histsec"].forEach(s=>$(s).hidden=true);document.title="Rankings — GRAWL"}};
+$("fa").addEventListener("click",e=>{if(e.target.dataset.a)setArm(e.target.dataset.a)});
+$("fc").addEventListener("change",()=>{cls=$("fc").value;store.set("rkCls",cls);draw()});$("fq").addEventListener("input",draw);
+$("back").addEventListener("click",e=>{e.preventDefault();history.pushState("",document.title,location.pathname+location.search);route()});
+addEventListener("hashchange",route);
+$("shareboard").onclick=()=>{const r=GR.board(P,cls,arm).slice(0,5).map((p,i)=>`${i+1}. ${p.name} — ${p.pt} pts`).join("\n");shareIt("GRAWL rankings",`GRAWL rankings · ${cls} · ${arm==="R"?"Right":"Left"} arm\n${r}\n\nFull board:`,location.href.split("#")[0])};
+$("shareprof").onclick=()=>{const id=location.hash.slice(3),p=P[id];shareIt("GRAWL",`${p.name} on GRAWL — ${p.rating.R} right-arm rating, ${p.wa.R}-${p.la.R}.`,location.href)};
+GR.load().then(d=>{L=d;P=GR.compute(L);$("src").textContent=L.live?`Live · updated ${L.updated?new Date(L.updated).toLocaleString():"recently"}`:"Showing sample data — live results appear once captains start entering them.";
+[...$("fa").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===arm));draw();route()});
+}
+</script>
+</body></html>

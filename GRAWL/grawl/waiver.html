@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign the Waiver — GRAWL</title>
+<meta name="description" content="Sign the GRAWL participant waiver on your phone and get a QR check-in pass for chapter nights and events.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+.wt{max-height:340px;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px;font-size:15px}
+.wt h3{font-size:19px;margin-top:10px}
+.sig{position:relative;background:#fff;border:2px dashed var(--steel);border-radius:4px;touch-action:none}
+.sig canvas{display:block;width:100%;height:170px}
+.sig span{position:absolute;left:14px;bottom:10px;color:#8a9099;font-size:14px;pointer-events:none}
+.pass{max-width:420px;margin:0 auto;background:var(--case);color:#efece6;border-radius:10px;overflow:hidden;border-top:8px solid var(--red)}
+.pass .in{padding:22px;text-align:center}.pass .code{font:800 52px "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.08em;color:#fff}
+.pass #pqr{background:#fff;color:#141414;font-weight:700;display:inline-block;padding:12px;border-radius:6px;margin:12px 0}
+</style>
+
+<section class="band case" id="intro"><div class="wrap">
+<h1>Sign the waiver</h1>
+<p class="lead mute">One signature covers you for the season. Sign once on your phone, then show your QR pass at check-in.</p>
+</div></section>
+
+<section class="band" id="formsec"><div class="wrap grid two">
+<div><h2>Participant waiver</h2>
+<div class="wt" tabindex="0" aria-label="Waiver text">
+<p><b>Version 1 · 2026–27 season.</b></p>
+<h3>Assumption of risk</h3><p>I understand that arm wrestling involves physical exertion and risk of injury, including but not limited to muscle and tendon strains and tears, elbow and shoulder injuries, dislocations, and fractures of the arm, including spiral fractures of the upper arm. I voluntarily choose to take part and accept these risks.</p>
+<h3>Health</h3><p>I confirm I am at least 18 years old, in good health, have no injury or medical condition that makes taking part unsafe, and am not under the influence of alcohol or drugs. I will stop and tell a referee if I feel pain or injury.</p>
+<h3>Rules and referees</h3><p>I agree to follow the GRAWL rulebook and the instructions of referees and event staff, including safety stops.</p>
+<h3>Release</h3><p>To the fullest extent permitted by law, I release and agree not to sue the league, its organizers, referees, volunteers, sponsors and host venues for injury or loss arising from my participation, except where caused by gross negligence or intentional misconduct.</p>
+<h3>Media</h3><p>I consent to being photographed and filmed at events and to GRAWL using that media to promote the league.</p>
+<h3>Medical treatment</h3><p>I authorize event staff to seek emergency medical care for me if needed, at my own expense.</p>
+<h3>Electronic signature</h3><p>I agree that signing below electronically has the same effect as signing on paper. A record of my signature, the time, and my device details is kept with this waiver.</p>
+</div>
+<p class="small mute" style="margin-top:10px">League organizers: have a Florida attorney review this text before live use.</p></div>
+
+<form class="f card" id="wf" novalidate>
+<div class="f2"><div class="field"><label for="w-name">Full legal name</label><input id="w-name" required autocomplete="name"></div>
+<div class="field"><label for="w-email">Email</label><input id="w-email" type="email" autocomplete="email"></div>
+<div class="field"><label for="w-phone">Mobile</label><input id="w-phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="w-ch">Chapter</label><input id="w-ch" value="Orlando"></div></div>
+<div class="field"><label for="w-em">Emergency contact (name and phone)</label><input id="w-em" required></div>
+<div class="field"><label for="w-ev">Event</label><input id="w-ev" value="2026–27 season"></div>
+<div class="field"><label class="check"><input type="checkbox" id="w-adult"> I am 18 or older.</label></div>
+<div class="field"><label class="check"><input type="checkbox" id="w-agree"> I have read the waiver and agree to it.</label></div>
+<div class="field"><label>Signature</label><div class="sig"><canvas id="sig" aria-label="Signature pad — draw with your finger"></canvas><span id="sighint">Sign here with your finger</span></div>
+<button type="button" class="btn ghost" id="sigclr" style="margin-top:8px;min-height:40px">Clear signature</button></div>
+<p id="werr" class="l" role="alert" style="color:var(--red-ink);font-weight:700"></p>
+<button class="btn" type="submit" style="width:100%">Sign and get my pass</button>
+</form>
+</div></section>
+
+<!-- Netlify Forms backup copy of each signed waiver (also lets Netlify detect the form) -->
+<form name="waiver" method="POST" data-netlify="true" hidden><input name="name"><input name="email"><input name="phone"><input name="emergency"><input name="chapter"><input name="event"><input name="code"><input name="signedAt"><textarea name="signature"></textarea></form>
+
+<section class="band" id="passsec" hidden><div class="wrap">
+<div class="pass"><div class="in">
+<p class="small" style="color:#a9adb2;margin:0">GRAWL CHECK-IN PASS</p>
+<h2 id="pn" style="margin:6px 0 0"></h2>
+<div id="pqr"></div>
+<div class="code" id="pc"></div>
+<p class="small" style="color:#a9adb2" id="pd"></p>
+</div></div>
+<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" type="button" id="pshare">Save / share pass</button><button class="btn ghost" type="button" id="pnew">Sign for someone else</button></div>
+<p class="small mute" style="text-align:center;margin-top:10px">This pass stays on this page on your phone — just come back here at check-in. Screenshot it to be safe.</p>
+</div></section>
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),cv=$("sig"),cx=cv.getContext("2d");let inked=false,down=false;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,img=inked?cv.toDataURL():null;cv.width=r.width*d;cv.height=r.height*d;cx.scale(d,d);cx.lineWidth=2.6;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#141414";
+if(img){const i=new Image();i.onload=()=>cx.drawImage(i,0,0,r.width,r.height);i.src=img}};
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener("pointerdown",e=>{down=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);inked=true;$("sighint").hidden=true});
+cv.addEventListener("pointermove",e=>{if(!down)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()});
+["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>down=false));
+$("sigclr").onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);inked=false;$("sighint").hidden=false};
+new ResizeObserver(size).observe(cv);
+const showPass=p=>{$("formsec").hidden=true;$("intro").hidden=true;$("passsec").hidden=false;$("pn").textContent=p.name;$("pc").textContent=p.code;
+$("pd").textContent=`Signed ${new Date(p.signedAt).toLocaleString()} · ${p.event||""}`;$("pqr").innerHTML="";
+const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"captain.html#c-"+p.id;
+try{new QRCode($("pqr"),{text:url,width:200,height:200})}catch(e){$("pqr").textContent=p.code}scrollTo(0,0)};
+const saved=store.get("pass",null);if(saved)showPass(saved);
+$("pnew").onclick=()=>{store.set("pass",null);location.reload()};
+$("pshare").onclick=()=>{const p=store.get("pass",null);if(p)shareIt("GRAWL pass",`My GRAWL check-in code: ${p.code} (${p.name})`,location.href)};
+$("wf").addEventListener("submit",async e=>{e.preventDefault();const err=$("werr");err.textContent="";
+const v={name:$("w-name").value.trim(),email:$("w-email").value.trim(),phone:$("w-phone").value.trim(),emergency:$("w-em").value.trim(),chapter:$("w-ch").value.trim(),event:$("w-ev").value.trim(),adult:$("w-adult").checked,agree:$("w-agree").checked,version:"v1-2026"};
+if(!v.name)return err.textContent="Enter your full name.";if(!v.emergency)return err.textContent="Add an emergency contact.";if(!v.adult||!v.agree)return err.textContent="Tick both boxes to continue.";if(!inked)return err.textContent="Sign in the box.";
+v.signature=cv.toDataURL("image/png");const btn=e.submitter||$("wf").querySelector("[type=submit]");btn.disabled=true;btn.textContent="Signing…";
+let pass=null;try{const r=await fetch("/api/waiver",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(v)});if(r.ok)pass={...(await r.json()),event:v.event}}catch(x){}
+if(!pass){const id="local"+Date.now().toString(36);pass={id,code:id.slice(-6).toUpperCase(),name:v.name,signedAt:new Date().toISOString(),event:v.event,local:true}}
+try{const fd=new URLSearchParams({"form-name":"waiver",name:v.name,email:v.email,phone:v.phone,emergency:v.emergency,chapter:v.chapter,event:v.event,code:pass.code,signedAt:pass.signedAt,signature:v.signature});await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:fd.toString()})}catch(x){}
+store.set("pass",pass);showPass(pass);toast("Waiver signed")});
+}
+</script>
+</body></html>

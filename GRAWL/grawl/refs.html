@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referee Academy — GRAWL</title>
+<meta name="description" content="GRAWL Referee Academy: lessons, rules quiz, hands-on sign-off, three certification levels and the live referee roster.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+.path{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.path div{background:#26282b;border-radius:4px;padding:14px;border-top:4px solid var(--red)}
+.path b{display:block;font:800 22px "Big Shoulders Stencil Display",Impact,sans-serif;color:#fff}
+.mod{background:var(--paper);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+.mod summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:18px;display:flex;gap:12px;align-items:center;min-height:56px;list-style:none}
+.mod summary::-webkit-details-marker{display:none}
+.mod summary .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:15px}
+.mod summary .ok{margin-left:auto;font-size:13px;color:var(--ok)}
+.mod .body{padding:0 18px 16px 62px}
+.mod .say{background:var(--bg);border-left:0;border-radius:4px;padding:10px 12px;margin:8px 0;font-weight:600}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:12px}
+.q p{font-weight:700;margin-bottom:8px}
+.q label{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:8px 6px;border-radius:4px;min-height:44px;cursor:pointer}
+.q label:hover{background:var(--bg)}
+.q input{width:20px;min-height:20px;flex:none;margin-top:3px}
+.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--red)}
+.q .fb{font-size:14px;margin:6px 0 0}
+.lv{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.lv .card b{font:800 28px "Big Shoulders Stencil Display",Impact,sans-serif;display:block}
+.cert{border:3px double var(--ink);padding:22px;border-radius:6px;text-align:center;background:var(--paper)}
+.cert b{display:block;font:800 36px "Big Shoulders Stencil Display",Impact,sans-serif}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700;color:#fff}
+@media(max-width:700px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.mod .body{padding-left:18px}}
+</style>
+
+<section class="band case"><div class="wrap">
+<h1>Referee Academy</h1>
+<p class="lead mute">Every pull on a GRAWL table has a referee. Learn the calls, pass the quiz, ref 10 matches under a captain, and you're certified. Free for members.</p>
+<div class="path">
+<div><b>1 · Learn</b><span class="small" style="color:#a9adb2">8 short lessons below</span></div>
+<div><b>2 · Quiz</b><span class="small" style="color:#a9adb2">25 questions, 80% to pass</span></div>
+<div><b>3 · Ref live</b><span class="small" style="color:#a9adb2">10 supervised matches</span></div>
+<div><b>4 · Certified</b><span class="small" style="color:#a9adb2">On the roster</span></div>
+</div>
+<div class="row" style="margin-top:18px"><a class="btn" href="#lessons">Start the lessons</a><a class="btn ghost" href="#quiz">Take the quiz</a><a class="btn ghost" href="downloads/GRAWL-Referee-Handbook.pdf">Handbook (PDF)</a></div>
+</div></section>
+
+<section class="band" id="lessons"><div class="wrap">
+<h2>Lessons</h2>
+<p>Read them in order. Tap a lesson to open it; it ticks off when you've opened it.</p>
+<details class="mod" data-m="1"><summary><span class="n">1</span>The ref's job<span class="ok"></span></summary><div class="body">
+<p>You keep it <b>fair</b>, you keep it <b>safe</b>, and you keep it <b>moving</b>. In that order. You own the table from weigh-in until the pin: nobody touches the table, the pullers or the straps without you.</p>
+<p>Stand at the end of the table, centred on the grip, eyes level with the hands. At state level and up a side ref stands at the other end and watches the elbows and shoulders you can't see.</p>
+<p class="small mute">Common mistake: watching the crowd or the bracket sheet during a pull. Eyes on the hands, every second.</p></div></details>
+<details class="mod" data-m="2"><summary><span class="n">2</span>Before the match<span class="ok"></span></summary><div class="body">
+<p>Check every puller: <b>signed waiver</b>, right weight class and arm, no rings, watches or bracelets, no sleeves past the elbow on the pulling arm, no lotion. Elbow sleeves are fine; wrist wraps come off. Chalk only if both agree.</p>
+<p>Anyone visibly intoxicated or nursing an injury doesn't pull. No arguing, no exceptions — that's your call to make and the captain backs it.</p>
+<div class="say">"Waiver? Rings off. Sleeves up. Let's go."</div></div></details>
+<details class="mod" data-m="3"><summary><span class="n">3</span>Setting the grip<span class="ok"></span></summary><div class="body">
+<p>Elbows on the pads. Off hands on the pegs. Shoulders square and above the table. Palms together, thumbs wrapped, <b>both pullers' thumb knuckles visible</b>. Wrists straight — not cupped, not bent back. Hands centred over the centre line.</p>
+<p>Give them about a minute to agree on a grip. If they can't, you set a <b>referee's grip</b>: you place the hands, they don't adjust, and you pull from there.</p>
+<div class="say">"Thumbs. Square up. Wrists straight. Hold."</div>
+<p class="small mute">Common mistake: letting a puller pre-load the grip toward his side. If the hands aren't centred, reset.</p></div></details>
+<details class="mod" data-m="4"><summary><span class="n">4</span>The start<span class="ok"></span></summary><div class="body">
+<p>Hold the grip lightly with one hand. When both are set and still, call <b>"Ready… GO!"</b> and release on <b>GO</b>. Vary the pause after "Ready" so nobody can guess it — practise with the <a href="tools.html#ref">ref caller</a>.</p>
+<p>Any force before GO is a <b>false start</b>: that's a foul. Stop, call it, reset.</p>
+<div class="say">"Ready… GO!"</div></div></details>
+<details class="mod" data-m="5"><summary><span class="n">5</span>Fouls<span class="ok"></span></summary><div class="body">
+<p><b>Two fouls lose the match.</b> Call each one loud and clear, point at the puller, stop the match, reset.</p>
+<ul><li>False start</li><li>Elbow off the pad</li><li>Off hand off the peg</li><li>Shoulder below the tabletop</li><li>Head, shoulder or body touching the arms</li><li>Intentional slip</li><li>Both feet off the floor</li><li>Unsportsmanlike conduct after a warning</li></ul>
+<p>A pin that happens <i>because</i> of a foul isn't a pin. Call the foul.</p>
+<div class="say">"Foul — elbow, red side. That's one."</div></div></details>
+<details class="mod" data-m="6"><summary><span class="n">6</span>Slips and straps<span class="ok"></span></summary><div class="body">
+<p>Grip comes apart with no foul: reset in a referee's grip. <b>Second slip</b> (or whenever you judge it fair): strap them. The strap wraps both hands at the grip and stays on until the match ends.</p>
+<p>A <b>deliberate slip</b> — opening the hand to escape — is a foul, then the strap. If a puller lets go on purpose and his hand is past centre toward his own side, he loses.</p>
+<div class="say">"Second slip. Strap."</div></div></details>
+<details class="mod" data-m="7"><summary><span class="n">7</span>The safety stop<span class="ok"></span></summary><div class="body">
+<p>This is the most important call you make. Watch for the <b>break-arm position</b>: a puller turns his body away and looks away from his own hand while his arm is being driven back behind the shoulder line. That's how upper-arm fractures happen.</p>
+<p><b>Stop the match immediately</b> — hands in, loud "STOP". First time: warning, restart in a referee's grip. Second time in the same match: foul.</p>
+<p>Also stop for any pop, crack, scream or a puller who stops resisting. When in doubt, stop. A restarted match costs ten seconds; a broken arm costs a season.</p>
+<div class="say">"STOP! Eyes on your hand. Warning."</div></div></details>
+<details class="mod" data-m="8"><summary><span class="n">8</span>Pins, results and protests<span class="ok"></span></summary><div class="body">
+<p>A <b>pin</b>: any part of the wrist or hand touches the pin pad or breaks the plane of its top. Call it, raise the winner's arm, and make sure the result is written down or entered in the captain console.</p>
+<p><b>Protests:</b> only the puller or his team captain, within 5 minutes, to the head ref or event director. Listen, decide, move on. At state level and up, video can be reviewed if it covers the moment.</p>
+<p><b>Bar crowd control:</b> nobody at the table but pullers and refs. Tape line stays clear. If the crowd gets rowdy, pause the bracket until it calms down. You're the calm one.</p>
+<div class="say">"Pin! Winner, blue."</div></div></details>
+</div></section>
+
+<section class="band paper" id="quiz"><div class="wrap" style="max-width:820px">
+<h2>Rules quiz</h2>
+<p>25 questions, shuffled every time. 20 right (80%) passes. Retake as often as you like — the right answer and why show after you submit.</p>
+<div class="f2" style="max-width:640px"><div class="field"><label for="qn">Your name (for your certificate)</label><input id="qn" autocomplete="name"></div><div class="field"><label for="qe">Email</label><input id="qe" type="email" autocomplete="email"></div></div>
+<div id="qlist"></div>
+<div class="row"><button class="btn" type="button" id="qsubmit">Submit answers</button><button class="btn ghost" type="button" id="qnew">New shuffle</button></div>
+<div id="qresult" style="margin-top:20px" aria-live="polite"></div>
+</div></section>
+<form name="ref-quiz" method="POST" data-netlify="true" hidden><input name="name"><input name="email"><input name="score"><input name="passed"><input name="code"></form>
+
+<section class="band" id="practical"><div class="wrap grid two">
+<div><h2>Hands-on sign-off</h2>
+<p>After the quiz, ref <b>10 matches</b> with a captain or Level 2 ref watching. They tick each of these at least once across your matches, then certify you in the captain console.</p>
+<ul id="pchk" style="list-style:none;padding:0"></ul>
+<p class="small mute">The printable sign-off sheet is in the handbook PDF.</p></div>
+<div><h2>Ref clinics</h2>
+<p>A clinic covers all eight lessons at the table, with live practice starts, foul calls and safety stops on real pullers. About 2 hours. Next one is before Orlando Chapter Night #1.</p>
+<form class="f card" name="ref-clinic" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="ref-clinic"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="c-n">Name</label><input id="c-n" name="name" required autocomplete="name"></div>
+<div class="field"><label for="c-p">Phone or email</label><input id="c-p" name="contact" required></div></div>
+<div class="field"><label for="c-x">Experience</label><select id="c-x" name="experience"><option>Never reffed</option><option>Reffed bar / backstage pulls</option><option>Reffed in another league</option></select></div>
+<button class="btn" type="submit">Save me a spot</button></form></div>
+</div></section>
+
+<section class="band case" id="levels"><div class="wrap">
+<h2>Certification levels</h2>
+<div class="lv">
+<div class="card"><span class="pill" style="background:#8a9099">Level 1</span><b style="margin-top:8px">Chapter Ref</b><p class="small">Runs matches at chapter nights. Lessons + quiz (80%) + 10 supervised matches.</p></div>
+<div class="card"><span class="pill" style="background:#e2231a">Level 2</span><b style="margin-top:8px">Head Ref</b><p class="small">Runs a full bracket, rules on protests, supervises Level 1 sign-offs. 50 matches as Level 1, a state-event assist, and a captain's recommendation.</p></div>
+<div class="card"><span class="pill" style="background:#141414;border:1px solid #555">Level 3</span><b style="margin-top:8px">Official</b><p class="small">Regional, national and World Pull events. Two years as Level 2, evaluated at a state event. Recertifies every year.</p></div>
+</div>
+<p class="small" style="color:#a9adb2;margin-top:14px">Every level re-takes the rules quiz once a year, and after any rulebook update.</p>
+</div></section>
+
+<section class="band" id="roster"><div class="wrap">
+<h2>Referee roster</h2>
+<p id="rsrc" class="small mute"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Referee</th><th>Level</th><th>Chapter</th><th>Certified</th></tr></thead><tbody id="rbody"></tbody></table></div>
+<p id="rempty" class="mute" hidden>No certified referees yet — be the first.</p>
+</div></section>
+
+<script src="app.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* lessons progress */
+const seen=store.get("refLessons",{});
+const mark=()=>document.querySelectorAll(".mod").forEach(d=>{d.querySelector(".ok").textContent=seen[d.dataset.m]?"✓ read":""});
+document.querySelectorAll(".mod").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){seen[d.dataset.m]=1;store.set("refLessons",seen);mark()}}));mark();
+/* quiz bank: [question, [right, wrong, wrong, wrong], why] */
+const Q=[
+["What is the start command?",["\"Ready… GO!\"","\"Set… pull!\"","\"3, 2, 1, go\"","\"Grip… go\""],"Always \"Ready… GO!\", with a varied pause after Ready."],
+["When does the referee release the grip?",["On GO","On Ready","When both pullers nod","Half a second after GO"],"Release exactly on GO."],
+["A puller applies force before GO. What is it?",["A false start — a foul","A warning only, no foul","A loss","Nothing, if it was slight"],"Any force before GO is a false start foul."],
+["How many fouls lose a match?",["Two","One","Three","Fouls never lose a match"],"Two fouls in one match is a loss."],
+["What counts as a pin?",["Any part of the wrist or hand touches the pin pad or breaks the plane of its top","The back of the hand touches the tabletop","The forearm passes 45°","The opponent says he gives up"],"Wrist or hand touches the pin pad or breaks its top plane."],
+["A puller's elbow comes off the pad. What do you call?",["Foul","Restart with no foul","Loss","Strap"],"Elbow off the pad is a foul."],
+["A puller lets go of the peg with his off hand. What do you call?",["Foul","Warning only","Nothing — the peg is optional","Loss"],"The off hand must hold the peg the whole match."],
+["A puller drops his shoulder below the tabletop.",["Foul","Legal if his elbow stays down","Safety stop only","Loss"],"Shoulder below the table is a foul."],
+["The grip comes apart for the first time with no foul.",["Reset in a referee's grip","Strap them immediately","Foul on the puller who slipped","Restart from wherever they were"],"First clean slip: referee's grip."],
+["The grip slips a second time.",["Strap the pullers","Foul on both","Disqualify both","Let them re-grip themselves"],"Second slip goes to the strap."],
+["A puller opens his hand on purpose to escape.",["Foul, then strap","Restart, no foul","Strap only","Warning"],"A deliberate slip is a foul, and then the pair is strapped."],
+["You see the break-arm position: body turned away, eyes off the hand, arm driven behind the shoulder.",["Stop the match immediately","Let it finish — it's nearly a pin","Call a foul and keep going","Tell him after the match"],"Stop immediately. Safety beats the result."],
+["Second break-arm stop in the same match for the same puller.",["Foul","Another warning","Nothing","Automatic loss without a foul"],"First is a warning, second is a foul."],
+["Pullers can't agree on a grip after about a minute.",["You set a referee's grip","Flip a coin","They forfeit","Give them five more minutes"],"The referee sets the grip and they pull from it."],
+["What's the rule on feet?",["At least one foot on the floor at all times","Both feet flat on the floor","Feet don't matter","No feet on the table legs"],"At least one foot stays on the floor."],
+["A puller's head touches the gripped hands.",["Foul","Legal","Safety stop","Strap"],"Head, shoulder or body touching the arms is a foul."],
+["A puller is visibly intoxicated.",["He doesn't pull","He pulls in Novice only","He pulls if he signs a second waiver","His opponent decides"],"Visibly intoxicated pullers never pull."],
+["A puller has a ring on his pulling hand.",["It comes off before he pulls","Tape over it","Fine if it's smooth","Fine in Novice"],"No rings, watches or bracelets on the pulling arm."],
+["Which is allowed during the pull?",["An elbow sleeve","Wrist wraps","Lotion on the hand","Gloves"],"Elbow sleeves yes; wrist wraps and lotion no."],
+["Chalk on the hands is allowed…",["Only if both pullers agree","Always","Never","Only for the champion"],"Chalk by mutual agreement only."],
+["Who can file a protest, and when?",["The puller or his team captain, within 5 minutes","Anyone in the crowd, any time","Only the referee","The puller, by the end of the night"],"Puller or team captain, within 5 minutes, to the head ref or event director."],
+["A pin happens because of a foul.",["Not a pin — call the foul","It still counts","Restart with no foul","Both pullers get a foul"],"A pin caused by a foul isn't a pin."],
+["A puller deliberately lets go when his hand is past centre toward his own side.",["He loses","Restart","Strap","Foul only"],"Deliberate release while losing past centre is a loss."],
+["At the set, what must you be able to see?",["Both pullers' thumb knuckles","Both palms","The pullers' elbows only","The pin pads"],"Thumb knuckles visible, wrists straight."],
+["A puller has no signed waiver.",["He doesn't pull until he signs","He pulls and signs after","Captain signs for him","Fine if he's a regular"],"No waiver, no pull."]];
+let order=[];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const build=()=>{order=shuffle(Q.map((q,i)=>i)).map(i=>({i,opts:shuffle([0,1,2,3])}));$("qresult").innerHTML="";
+$("qlist").innerHTML=order.map((o,n)=>{const q=Q[o.i];return `<fieldset class="q" id="q${n}" style="margin-inline:0"><legend style="padding:0"><p style="margin:0 0 8px">${n+1}. ${esc(q[0])}</p></legend>${o.opts.map(k=>`<label><input type="radio" name="a${n}" value="${k}"> ${esc(q[1][k])}</label>`).join("")}<p class="fb" hidden></p></fieldset>`}).join("")};
+$("qnew").onclick=()=>{build();scrollTo({top:$("quiz").offsetTop-70})};build();
+$("qsubmit").onclick=async()=>{let right=0,blank=0;order.forEach((o,n)=>{const el=$("q"+n),pick=el.querySelector("input:checked"),fb=el.querySelector(".fb");if(!pick){blank++}const ok=pick&&pick.value==="0";if(ok)right++;
+el.classList.toggle("right",!!ok);el.classList.toggle("wrong",!ok);fb.hidden=false;fb.innerHTML=ok?`<b style="color:var(--ok)">Right.</b> ${esc(Q[o.i][2])}`:`<b style="color:var(--red-ink)">${pick?"Not quite.":"Unanswered."}</b> Answer: ${esc(Q[o.i][1][0])}. ${esc(Q[o.i][2])}`});
+const pct=Math.round(right/Q.length*100),pass=right>=20,name=$("qn").value.trim(),d=new Date();
+const code="GR-"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+if(pass)store.set("refQuiz",{name,score:right,code,at:Date.now()});
+$("qresult").innerHTML=pass?`<div class="cert"><span class="small mute">GRAWL REFEREE ACADEMY</span><b>Rules quiz passed</b><p style="margin:6px auto">${esc(name||"Referee candidate")} · ${right}/25 (${pct}%) · ${d.toLocaleDateString()}</p><p class="small mute" style="margin:0 auto">Code ${code} — show this to your captain to start your 10 supervised matches.</p></div>`:`<div class="card"><h3>${right}/25 (${pct}%) — you need 20.</h3><p>${blank?blank+" left blank. ":""}Read the explanations above, open the lessons you missed, and hit New shuffle to try again.</p></div>`;
+$("qresult").scrollIntoView({behavior:"smooth",block:"start"});
+try{await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"ref-quiz",name,email:$("qe").value,score:right+"/25",passed:pass?"yes":"no",code:pass?code:""}).toString()})}catch(e){}};
+/* practical checklist (personal, saved on device) */
+const P=["Checked waiver, class, jewellery and sleeves before every match","Set a clean grip — thumbs visible, wrists straight, centred","Called a clean \"Ready… GO!\" with a varied pause","Called a false start","Called an elbow or peg foul","Set a referee's grip","Strapped a pair after a second slip","Made a safety stop (or a drill of one)","Called a pin and raised the winner","Recorded results correctly","Kept the crowd behind the tape line"];
+const pc=store.get("refPractical",{});
+$("pchk").innerHTML=P.map((t,i)=>`<li style="margin-bottom:6px"><label class="check" style="font-weight:400"><input type="checkbox" data-i="${i}" ${pc[i]?"checked":""}> ${esc(t)}</label></li>`).join("");
+$("pchk").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!==undefined){pc[i]=e.target.checked;store.set("refPractical",pc)}});
+/* roster */
+const LV={1:["Level 1 · Chapter Ref","#8a9099"],2:["Level 2 · Head Ref","#e2231a"],3:["Level 3 · Official","#141414"]};
+(async()=>{let d=null,live=false;try{const r=await fetch("/api/league",{cache:"no-store"});if(r.ok&&(r.headers.get("content-type")||"").includes("json")){d=await r.json();live=!!(d.refs&&d.refs.length)}}catch(e){}
+if(!live){try{d=await (await fetch("data/league.json")).json()}catch(e){d={refs:[]}}}
+const R=(d.refs||[]).slice().sort((a,b)=>b.level-a.level||a.name.localeCompare(b.name));
+$("rsrc").textContent=live?"Live roster, updated by captains.":"Sample roster shown until captains certify the first real referees.";
+$("rempty").hidden=R.length>0;
+$("rbody").innerHTML=R.map(r=>{const l=LV[r.level]||LV[1];return `<tr><td><b>${esc(r.name)}</b></td><td><span class="pill" style="background:${l[1]}">${l[0]}</span></td><td>${esc(r.chapter||"")}</td><td>${esc(r.date||"")}</td></tr>`}).join("");
+document.querySelectorAll("#rbody td").forEach((c,i)=>c.dataset.l=["Referee","Level","Chapter","Certified"][i%4])})();
+}
+</script>
+</body></html>

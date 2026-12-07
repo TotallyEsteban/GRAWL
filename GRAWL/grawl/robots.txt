@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /thanks.html
+Disallow: /downloads/
+Sitemap: https://grawlpull.com/sitemap.xml
+Disallow: /captain.html

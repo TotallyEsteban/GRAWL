@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Captain Console — GRAWL</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}.tabs button{min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.who{background:var(--case);color:#efece6;border-radius:6px;padding:20px}.who b{font:800 36px "Big Shoulders Stencil Display",Impact,sans-serif;display:block}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--red-ink);font-weight:700}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700;background:var(--line)}.pill.in{background:#16803c;color:#fff}
+</style>
+<section class="band case"><div class="wrap row" style="justify-content:space-between">
+<div><h1 style="margin:0">Captain console</h1><p class="mute" style="margin:4px 0 0">Check-in, results and waivers. For chapter captains and referees.</p></div>
+<button class="btn ghost" type="button" id="logout" hidden>Lock</button>
+</div></section>
+
+<section class="band" id="gate"><div class="wrap">
+<form class="f card" id="pinf"><h3>Captain PIN</h3><p class="small mute">Set by the league admin in Netlify (environment variable <code>GRAWL_CAPTAIN_PIN</code>).</p>
+<div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></div>
+<p id="pinerr" class="bad"></p><button class="btn" type="submit">Unlock</button></form>
+</div></section>
+
+<section class="band" id="app" hidden><div class="wrap">
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" data-t="checkin" aria-selected="true">Check-in</button><button role="tab" data-t="results" aria-selected="false">Enter results</button><button role="tab" data-t="waivers" aria-selected="false">Waivers</button><button role="tab" data-t="pullers" aria-selected="false">Pullers</button></div>
+
+<div data-p="checkin">
+<div class="grid two">
+<div><h2>Check someone in</h2><p>Point your phone's camera at their pass QR — it opens this page with them loaded. Or type the 6-letter code.</p>
+<form class="f" id="codef"><div class="field"><label for="code">Pass code</label><input id="code" autocapitalize="characters" maxlength="10" placeholder="e.g. K3X9QD"></div><button class="btn" type="submit">Find</button></form></div>
+<div id="who"></div></div></div>
+
+<div data-p="results" hidden>
+<h2>Enter results</h2>
+<div class="card" style="margin-bottom:18px"><h3>Event details</h3><div class="f2">
+<div class="field"><label for="r-ev">Event</label><input id="r-ev" placeholder="Orlando Chapter Night #1"></div>
+<div class="field"><label for="r-date">Date</label><input id="r-date" type="date"></div>
+<div class="field"><label for="r-tier">Tier</label><select id="r-tier"><option>Chapter</option><option>State</option><option>Regional</option><option>National</option><option>World</option></select></div>
+<div class="field"><label for="r-div">Division</label><select id="r-div"><option>Amateur</option><option>Novice</option><option>Pro</option><option>Masters</option></select></div>
+<div class="field"><label for="r-cls">Class</label><select id="r-cls"></select></div>
+<div class="field"><label for="r-arm">Arm</label><select id="r-arm"><option value="R">Right</option><option value="L">Left</option></select></div></div></div>
+<div class="grid two">
+<form class="card" id="mf"><h3>Single match</h3><datalist id="names"></datalist>
+<div class="field"><label for="m-w">Winner</label><input id="m-w" list="names" required></div>
+<div class="field"><label for="m-l">Loser</label><input id="m-l" list="names" required></div>
+<button class="btn" type="submit">Save match</button></form>
+<form class="card" id="plf"><h3>Final placings</h3><p class="small mute">One name per line, winner first. Everyone listed gets placing or show-up points.</p>
+<div class="field"><label for="pl">Placings</label><textarea id="pl" rows="8" placeholder="Big Mike&#10;Ray&#10;Hector"></textarea></div>
+<button class="btn" type="submit">Save placings</button></form></div>
+<h3 style="margin-top:24px">Recent entries</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Entry</th><th>Class · arm</th><th></th></tr></thead><tbody id="recent"></tbody></table></div>
+</div>
+
+<div data-p="waivers" hidden>
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">Signed waivers</h2><div class="row"><button class="btn ghost" type="button" id="wcsv">Download CSV</button><button class="btn ghost" type="button" id="wref">Refresh</button></div></div>
+<div class="field" style="margin-top:14px;max-width:360px"><label for="wq">Search</label><input id="wq" type="search"></div>
+<p id="wsum" class="mute"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Signed</th><th>Event</th><th>Emergency</th><th>Status</th></tr></thead><tbody id="wlist"></tbody></table></div>
+</div>
+
+<div data-p="pullers" hidden>
+<div class="grid two"><form class="card" id="pf"><h2>Add or update a puller</h2>
+<div class="f2"><div class="field"><label for="p-n">Name</label><input id="p-n" list="names" required></div>
+<div class="field"><label for="p-ch">Chapter</label><input id="p-ch" value="Orlando"></div>
+<div class="field"><label for="p-cl">Class</label><select id="p-cl"></select></div>
+<div class="field"><label for="p-st">Style</label><select id="p-st"><option></option><option>Hook</option><option>Toproll</option><option>Press</option></select></div>
+<div class="field"><label for="p-tr">Trade / crew</label><input id="p-tr"></div></div>
+<button class="btn" type="submit">Save puller</button></form>
+<div><h2>Roster</h2><div id="roster" class="small"></div></div></div>
+<div class="grid two" style="margin-top:24px"><form class="card" id="rf"><h2>Certify a referee</h2><p class="small mute">After they pass the quiz (ask for their code) and 10 supervised matches.</p>
+<div class="f2"><div class="field"><label for="rf-n">Name</label><input id="rf-n" required></div>
+<div class="field"><label for="rf-l">Level</label><select id="rf-l"><option value="1">Level 1 · Chapter Ref</option><option value="2">Level 2 · Head Ref</option><option value="3">Level 3 · Official</option></select></div>
+<div class="field"><label for="rf-c">Chapter</label><input id="rf-c" value="Orlando"></div>
+<div class="field"><label for="rf-d">Date</label><input id="rf-d" type="date"></div>
+<div class="field"><label for="rf-q">Quiz code</label><input id="rf-q" placeholder="GR-202701-XXXXX"></div></div>
+<button class="btn" type="submit">Certify</button></form>
+<div><h2>Referees</h2><div id="reflist" class="small"></div></div></div>
+</div>
+</div></section>
+
+<script src="app.js"></script>
+<script src="rank.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);let PIN=null;try{PIN=sessionStorage.getItem("grawl_pin")}catch(e){}
+let league={pullers:[],matches:[],placements:[]},waivers=[];
+const api=async(path,opt={})=>{const r=await fetch(path,{...opt,headers:{"content-type":"application/json","x-captain-pin":PIN||"",...(opt.headers||{})}});
+if(!(r.headers.get("content-type")||"").includes("json"))throw new Error("Captain tools need the live Netlify site with functions deployed.");const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");return d};
+const CL=GR.CLASSES;["r-cls","p-cl"].forEach(i=>$(i).innerHTML=CL.map(c=>`<option>${c}</option>`).join(""));
+const d0=new Date();$("r-date").value=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,"0")}-${String(d0.getDate()).padStart(2,"0")}`;
+const ctx=store.get("capctx",null);if(ctx)["r-ev","r-tier","r-div","r-cls","r-arm"].forEach(k=>ctx[k]&&($(k).value=ctx[k]));
+["r-ev","r-tier","r-div","r-cls","r-arm"].forEach(k=>$(k).addEventListener("change",()=>store.set("capctx",Object.fromEntries(["r-ev","r-tier","r-div","r-cls","r-arm"].map(i=>[i,$(i).value])))));
+const tab=t=>{[...$("tabs").children].forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==t);if(t==="waivers")loadW()};
+$("tabs").addEventListener("click",e=>{if(e.target.dataset.t)tab(e.target.dataset.t)});
+const nm=id=>(league.pullers.find(p=>p.id===id)||{name:id}).name;
+const drawL=()=>{$("names").innerHTML=league.pullers.map(p=>`<option value="${esc(p.name)}">`).join("");
+const rec=[...league.matches.map(m=>({...m,txt:`${nm(m.w)} beat ${nm(m.l)}`})),...league.placements.map(p=>({...p,txt:`${nm(p.p)} placed ${p.place}`}))].sort((a,b)=>b.id.localeCompare(a.id)).slice(0,25);
+$("recent").innerHTML=rec.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.txt)}<br><span class="small mute">${esc(r.event)}</span></td><td>${esc(r.cls)} · ${r.arm}</td><td><button class="btn ghost" style="min-height:36px;padding:4px 10px" type="button" data-del="${esc(r.id)}">Delete</button></td></tr>`).join("")||`<tr><td colspan="4" class="mute">Nothing entered yet.</td></tr>`;
+$("reflist").innerHTML=(league.refs||[]).map(r=>`<div style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b>${esc(r.name)}</b> · Level ${r.level} · ${esc(r.chapter||"")} · ${esc(r.date||"")}</span><button class="btn ghost" style="min-height:36px;padding:4px 10px" type="button" data-unref="${esc(r.name)}">Remove</button></div>`).join("")||"<p class='mute'>No referees certified yet.</p>";
+$("roster").innerHTML=league.pullers.map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(p.name)}</b> · ${esc(p.cls||"no class")} · ${esc(p.chapter||"")} ${p.style?"· "+esc(p.style):""}</div>`).join("")||"<p class='mute'>No pullers yet.</p>"};
+const loadL=async()=>{league=await api("/api/league");drawL()};
+const base=()=>({event:$("r-ev").value,date:$("r-date").value,tier:$("r-tier").value,div:$("r-div").value,cls:$("r-cls").value,arm:$("r-arm").value});
+const post=async(b,msg)=>{try{league=await api("/api/league",{method:"POST",body:JSON.stringify(b)});drawL();toast(msg);return true}catch(e){toast(e.message);return false}};
+$("mf").addEventListener("submit",async e=>{e.preventDefault();if(!$("r-ev").value)return toast("Add the event name first");if(await post({action:"match",...base(),winner:$("m-w").value,loser:$("m-l").value},"Match saved")){$("m-w").value="";$("m-l").value="";$("m-w").focus()}});
+$("plf").addEventListener("submit",async e=>{e.preventDefault();if(!$("r-ev").value)return toast("Add the event name first");const rows=$("pl").value.split("\n").map(s=>s.replace(/^\s*\d+[.)]\s*/,"").trim()).filter(Boolean).map((name,i)=>({name,place:i+1}));if(!rows.length)return;if(await post({action:"placements",...base(),rows},`${rows.length} placings saved`))$("pl").value=""});
+$("recent").addEventListener("click",e=>{const id=e.target.dataset.del;if(id&&e.target.dataset.sure){post({action:"delete",id},"Deleted")}else if(id){e.target.dataset.sure=1;e.target.textContent="Tap again"}});
+$("rf-d").value=$("r-date").value;
+$("rf").addEventListener("submit",async e=>{e.preventDefault();if(await post({action:"ref",name:$("rf-n").value,level:$("rf-l").value,chapter:$("rf-c").value,date:$("rf-d").value},$("rf-n").value+" certified"))$("rf-n").value=""});
+$("reflist").addEventListener("click",e=>{const n=e.target.dataset.unref;if(n&&e.target.dataset.sure){post({action:"unref",name:n},"Removed")}else if(n){e.target.dataset.sure=1;e.target.textContent="Tap again"}});
+$("pf").addEventListener("submit",async e=>{e.preventDefault();if(await post({action:"puller",name:$("p-n").value,chapter:$("p-ch").value,cls:$("p-cl").value,style:$("p-st").value,trade:$("p-tr").value},"Puller saved"))$("p-n").value=""});
+/* check-in */
+const classFor=w=>{w=+w;const M=[[155,"Lightweight"],[175,"Welterweight"],[198,"Middleweight"],[220,"Light heavy"],[242,"Heavyweight"],[1e9,"Super heavy"]];return(M.find(x=>w<=x[0])||M[5])[1]};
+const showWho=w=>{$("who").innerHTML=`<div class="who"><span class="small" style="color:#a9adb2">Code ${esc(w.code)}</span><b>${esc(w.name)}</b><p style="margin:4px 0 12px;color:#a9adb2">Waiver signed ${new Date(w.signedAt).toLocaleString()} · ${esc(w.event||"")}</p>
+${w.checkin?`<p class="ok">Checked in ${new Date(w.checkin.at).toLocaleTimeString()} · ${esc(w.checkin.weight)} lb · ${esc(w.checkin.cls)} · ${esc(w.checkin.arm)}</p>`:""}
+<form id="cif" style="color:var(--ink)"><div class="f2"><div class="field"><label for="ci-w" style="color:#fff">Weigh-in (lb)</label><input id="ci-w" type="number" inputmode="decimal" step="0.1" required></div>
+<div class="field"><label for="ci-c" style="color:#fff">Class</label><select id="ci-c">${CL.map(c=>`<option>${c}</option>`).join("")}</select></div>
+<div class="field"><label for="ci-a" style="color:#fff">Arm</label><select id="ci-a"><option>Right</option><option>Left</option><option>Both</option></select></div></div>
+<button class="btn" type="submit">${w.checkin?"Update check-in":"Check in"}</button></form></div>`;
+$("ci-w").addEventListener("input",()=>{if(!$("ci-c").value.startsWith("Women"))$("ci-c").value=classFor($("ci-w").value)});
+$("cif").addEventListener("submit",async e=>{e.preventDefault();try{const r=await api("/api/waiver",{method:"PATCH",body:JSON.stringify({id:w.id,weight:$("ci-w").value,cls:$("ci-c").value,arm:$("ci-a").value})});showWho(r);toast(r.name+" checked in")}catch(x){toast(x.message)}})};
+const find=async q=>{try{let w;if(q.id){w=await api("/api/waiver?id="+encodeURIComponent(q.id))}else{const all=await api("/api/waiver?list=1");w=all.find(x=>x.code===q.code.toUpperCase());if(!w)throw new Error("No waiver with that code")}showWho(w)}catch(e){$("who").innerHTML=`<div class="card"><p class="bad">${esc(e.message)}</p><p>No signed waiver means no pulling. Send them to <b>waiver.html</b> to sign on their phone.</p></div>`}};
+$("codef").addEventListener("submit",e=>{e.preventDefault();const c=$("code").value.trim();if(c)find({code:c})});
+/* waivers */
+const loadW=async()=>{try{waivers=await api("/api/waiver?list=1");drawW()}catch(e){$("wsum").textContent=e.message}};
+const drawW=()=>{const q=$("wq").value.toLowerCase();const r=waivers.filter(w=>!q||w.name.toLowerCase().includes(q)||w.code.toLowerCase().includes(q));
+$("wsum").textContent=`${waivers.length} signed · ${waivers.filter(w=>w.checkin).length} checked in`;
+$("wlist").innerHTML=r.map(w=>`<tr><td><b>${esc(w.name)}</b><br><span class="small mute">${esc(w.code)} · ${esc(w.phone||w.email||"")}</span></td><td>${new Date(w.signedAt).toLocaleDateString()}</td><td>${esc(w.event)}</td><td>${esc(w.emergency)}</td><td>${w.checkin?`<span class="pill in">In · ${esc(w.checkin.weight)} lb</span>`:`<button class="btn ghost" style="min-height:36px;padding:4px 10px" type="button" data-ci="${esc(w.id)}">Check in</button>`}</td></tr>`).join("");
+document.querySelectorAll("#wlist td").forEach((c,i)=>c.dataset.l=["Name","Signed","Event","Emergency","Status"][i%5])};
+$("wq").addEventListener("input",drawW);$("wref").onclick=loadW;
+$("wlist").addEventListener("click",e=>{const id=e.target.dataset.ci;if(id){tab("checkin");find({id})}});
+$("wcsv").onclick=()=>{const cols=["name","code","email","phone","emergency","chapter","event","version","signedAt","ip"];const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
+const csv=[[...cols,"checkedIn","weight","class","arm"].join(","),...waivers.map(w=>[...cols.map(c=>q(w[c])),q(w.checkin?.at),q(w.checkin?.weight),q(w.checkin?.cls),q(w.checkin?.arm)].join(","))].join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="grawl-waivers.csv";document.body.append(a);a.click();a.remove()};
+/* gate */
+const unlock=async()=>{try{await api("/api/waiver?list=1&probe=1");$("gate").hidden=true;$("app").hidden=false;$("logout").hidden=false;loadL();
+const h=location.hash.slice(1);if(h.startsWith("c-")){tab("checkin");find({id:h.slice(2)})}return true}catch(e){$("pinerr").textContent=e.message;return false}};
+$("pinf").addEventListener("submit",async e=>{e.preventDefault();PIN=$("pin").value;if(await unlock()){try{sessionStorage.setItem("grawl_pin",PIN)}catch(x){}}});
+$("logout").onclick=()=>{try{sessionStorage.removeItem("grawl_pin")}catch(e){}location.reload()};
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h.startsWith("c-")&&!$("app").hidden){tab("checkin");find({id:h.slice(2)})}});
+if(PIN)unlock();
+}
+</script>
+</body></html>

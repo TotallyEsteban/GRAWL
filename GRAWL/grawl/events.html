@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meetups &amp; Events — GRAWL</title>
+<meta name="description" content="GRAWL arm wrestling meetups and events in Orlando and Central Florida, plus state, regional, national and world events. RSVP, add to calendar, host an event.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+.ev{display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.ev .d{font:800 40px "Big Shoulders Stencil Display",Impact,sans-serif;line-height:.95;color:var(--red);white-space:nowrap}.ev .d small{display:block;font-size:18px;color:var(--mute)}
+.ev h3{margin:4px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.filters button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.ev{grid-template-columns:80px 1fr}.ev .acts{grid-column:1/-1}}
+</style>
+<section class="band case"><div class="wrap">
+<h1>Meetups &amp; events</h1>
+<p class="lead mute">Chapter nights are where it all starts. Show up, weigh in, sign the waiver, pull. Ranked events build toward State, Regionals, Nationals and the World Pull.</p>
+<div class="row"><a class="btn" href="#rsvp">RSVP</a><a class="btn ghost" href="#host">Host an event</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="filters" id="ef"></div>
+<p class="sample">Placeholder schedule — swap in real dates and venues before launch (edit the EVENTS list at the bottom of this page).</p>
+<div id="elist"></div>
+</div></section>
+
+<section class="band paper" id="rsvp"><div class="wrap grid two">
+<div><h2>RSVP</h2><p>Helps the captain plan brackets, refs and tables. Pulling or just coming to watch — both count.</p>
+<p><b>Sign your waiver first</b> — <a href="waiver.html">sign on your phone</a> and show the QR at the door.</p>
+<p><b>Bring:</b> ID for weigh-in, closed-toe shoes, short sleeves on your pulling arm. <b>Leave:</b> rings and watches in your bag.</p></div>
+<form class="f card" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="rsvp"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="v-name">Name</label><input id="v-name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="v-phone">Phone or email</label><input id="v-phone" name="contact" required></div></div>
+<div class="field"><label for="v-ev">Event</label><select id="v-ev" name="event"></select></div>
+<div class="f2"><div class="field"><label for="v-role">I'm coming to</label><select id="v-role" name="role"><option>Pull</option><option>Watch</option><option>Referee / help run it</option></select></div>
+<div class="field"><label for="v-arm">Arm</label><select id="v-arm" name="arm"><option>Right</option><option>Left</option><option>Both</option></select></div>
+<div class="field"><label for="v-wt">Approx. weight (lb)</label><input id="v-wt" name="weight" type="number" inputmode="numeric"></div>
+<div class="field"><label for="v-g">Bringing guests</label><input id="v-g" name="guests" type="number" inputmode="numeric" value="0"></div></div>
+<button class="btn" type="submit">I'm in</button></form>
+</div></section>
+
+<section class="band" id="host"><div class="wrap grid two">
+<div><h2>Host an event</h2><p>Bars, gyms, breweries, union halls, trade shows, festivals and car events — a pulling table draws a crowd. We bring the table, refs and brackets; you bring the room.</p>
+<p><b>Formats:</b> chapter night, open bracket, celebrity or sponsor supermatch, festival activation, corporate team-building, union hall fundraiser.</p>
+<p class="small mute">Want a branded table or a sponsored segment? See <a href="community.html#sponsor">sponsorship</a>.</p></div>
+<form class="f card" name="host-event" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="host-event"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="h-name">Name</label><input id="h-name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="h-email">Email</label><input id="h-email" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="h-venue">Venue / company</label><input id="h-venue" name="venue"></div>
+<div class="field"><label for="h-date">Target date</label><input id="h-date" name="date" type="date"></div></div>
+<div class="field"><label for="h-fmt">Format</label><select id="h-fmt" name="format"><option>Chapter night</option><option>Open bracket</option><option>Supermatch</option><option>Festival / show activation</option><option>Corporate team event</option><option>Fundraiser</option></select></div>
+<div class="field"><label for="h-crowd">Expected crowd</label><select id="h-crowd" name="crowd"><option>Under 50</option><option>50–200</option><option>200–1,000</option><option>1,000+</option></select></div>
+<div class="field"><label for="h-msg">Details</label><textarea id="h-msg" name="message"></textarea></div>
+<button class="btn" type="submit">Request an event</button></form>
+</div></section>
+
+<script src="app.js"></script>
+<script>
+{
+const EVENTS=[
+{id:"orl-jan",date:"2027-01-16",time:"19:00",tier:"Chapter",title:"Orlando Chapter Night #1",place:"Venue TBA · Orlando, FL",desc:"Open brackets by class, right and left. Novice table. Callout segment."},
+{id:"ref-clinic-jan",date:"2027-01-09",time:"12:00",tier:"Academy",title:"Referee Clinic (Level 1)",place:"Venue TBA · Orlando, FL",desc:"All eight Referee Academy lessons at the table, with live practice starts, foul calls and safety stops. Bring pullers to practise on."},
+{id:"orl-feb",date:"2027-02-20",time:"19:00",tier:"Chapter",title:"Orlando Chapter Night #2",place:"Venue TBA · Orlando, FL",desc:"Ranked night. First Crew Cup qualifier."},
+{id:"ocala-mar",date:"2027-03-13",time:"18:00",tier:"Chapter",title:"Ocala Pop-Up Night",place:"Venue TBA · Ocala, FL",desc:"Help launch the Ocala / Marion County chapter."},
+{id:"fl-state",date:"2027-05-15",time:"10:00",tier:"State",title:"Florida State Championship (Spring)",place:"Central Florida · venue TBA",desc:"Double elimination. Seeding by ranking points. Pros pull supermatches."},
+{id:"se-reg",date:"2027-09-18",time:"10:00",tier:"Regional",title:"Southeast Regional",place:"Location TBA",desc:"Top 8 per class from each Southeast state."}];
+const $=id=>document.getElementById(id);const tiers=["All",...new Set(EVENTS.map(e=>e.tier))];let cur="All";
+const fmt=e=>{const[y,m,d]=e.date.split("-").map(Number);return new Date(y,m-1,d)};
+const ics=e=>{const dt=e.date.replace(/-/g,"")+"T"+e.time.replace(":","")+"00";const end=e.date.replace(/-/g,"")+"T"+String(+e.time.slice(0,2)+4).padStart(2,"0")+e.time.slice(3)+"00";
+return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GRAWL//EN","BEGIN:VEVENT","UID:"+e.id+"@grawl","DTSTART;TZID=America/New_York:"+dt,"DTEND;TZID=America/New_York:"+end,"SUMMARY:GRAWL — "+e.title,"LOCATION:"+e.place,"DESCRIPTION:"+e.desc,"END:VEVENT","END:VCALENDAR"].join("\r\n")};
+const draw=()=>{$("ef").innerHTML=tiers.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===cur}">${t}</button>`).join("");
+$("elist").innerHTML=EVENTS.filter(e=>cur==="All"||e.tier===cur).map(e=>{const d=fmt(e);return `<div class="ev"><div class="d">${d.toLocaleDateString("en-US",{month:"short"}).toUpperCase()} ${d.getDate()}<small>${d.toLocaleDateString("en-US",{weekday:"short"})} · ${e.time}</small></div>
+<div><span class="tag ${e.tier==="Chapter"?"":"alt"}">${esc(e.tier)}</span><h3>${esc(e.title)}</h3><p class="small mute" style="margin:0">${esc(e.place)} — ${esc(e.desc)}</p></div>
+<div class="acts row"><button class="btn ghost" type="button" data-cal="${e.id}">Add to calendar</button><button class="btn ghost" type="button" data-sh="${e.id}">Share</button></div></div>`}).join("")};
+$("ef").addEventListener("click",e=>{if(e.target.dataset.t){cur=e.target.dataset.t;draw()}});
+$("elist").addEventListener("click",e=>{const c=e.target.dataset.cal,s=e.target.dataset.sh;const ev=EVENTS.find(x=>x.id===(c||s));if(!ev)return;
+if(c){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics(ev)],{type:"text/calendar"}));a.download=ev.id+".ics";document.body.append(a);a.click();a.remove();toast("Calendar file ready")}
+if(s){shareIt("GRAWL",`Pull up: ${ev.title} — ${fmt(ev).toDateString()} ${ev.time}, ${ev.place}.`,location.href.split("#")[0])}});
+$("v-ev").innerHTML=EVENTS.map(e=>`<option>${esc(e.title)} (${e.date})</option>`).join("");draw();
+}
+</script>
+</body></html>

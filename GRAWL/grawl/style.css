@@ -1,0 +1,51 @@
+/* GRAWL — Grip & Rig Arm Wrestling League
+VOICE: blunt, backstage, crew-to-crew; proud but never cartoonish
+IDEA: a stage plot / road-case stencil — the table drawn like a spec sheet
+PICTURE: top-down table plot with pads, pegs, pins and grip zone
+COLOUR+TYPE: chalk white, road-case charcoal, spike-tape red; Big Shoulders Stencil + Barlow
+LAYOUT: full-bleed bands, wide content to 1240px, stacks under 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ed,#141516);--paper:light-dark(#ffffff,#1d1f21);--ink:light-dark(#141414,#efece6);
+--mute:light-dark(#5b5f64,#a9adb2);--line:light-dark(#d9d5cc,#33363a);--case:#1b1c1e;--case-ink:#efece6;
+--red:#e2231a;--red-ink:light-dark(#b8170f,#ff5a4f);--steel:#8a9099;--chalk:#f4f2ed;--ok:light-dark(#16803c,#4ade80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Barlow",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.st{font-family:"Big Shoulders Stencil Display","Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,76px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px;letter-spacing:.01em}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--red-ink)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.band.case{background:var(--case);color:var(--case-ink)}.band.case a:not(.btn){color:#ff6b61}.band.case .btn.ghost{color:#fff}.band.case .mute{color:#a9adb2}
+.band.paper{background:var(--paper)}.band.red{background:var(--red);color:#fff}.band.red a,.band.red .btn{color:#fff}
+.mute{color:var(--mute)}.small{font-size:14px}.lead{font-size:20px;max-width:60ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px}
+.case .card{background:#26282b;border-color:#3a3d41;color:var(--case-ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:3px;background:var(--red);color:#fff}
+.tag.alt{background:var(--steel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:4px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px "Barlow",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}
+input,select,textarea{width:100%;min-height:46px;font:16px "Barlow",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}.field{margin-bottom:14px}.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:22px;min-height:22px;margin-top:3px;flex:none}
+form.f{max-width:640px}.f2{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:700;background:var(--paper)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.sample{font-size:13px;color:var(--mute);font-style:italic}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--case);color:#fff;padding:12px 18px;border-radius:4px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+/* nav */
+.top{position:sticky;top:0;z-index:50;background:var(--case);color:var(--case-ink);border-bottom:3px solid var(--red)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 28px "Big Shoulders Stencil Display",Impact,sans-serif;letter-spacing:.04em}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}.nav a{color:#d9d6cf;text-decoration:none;font-weight:600;padding:8px 0}.nav a[aria-current]{color:#fff;box-shadow:inset 0 -3px var(--red)}
+.burger{display:none;margin-left:auto;background:none;border:1.5px solid #555;color:#fff;min-height:44px;padding:0 14px;border-radius:4px;font:600 15px Barlow,sans-serif}
+@media(max-width:860px){.burger{display:block}.nav{display:none;width:100%;flex-direction:column;gap:0}.nav.open{display:flex}.nav a{padding:12px 0;border-top:1px solid #333}}
+.foot{background:#0f1011;color:#a9adb2;font-size:15px}.foot a{color:#e6e3dc}.foot .grid{gap:28px}
+.foot h3{color:#fff;font-size:20px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.top,.foot,.btn,form{display:none!important}body{background:#fff;color:#000}}

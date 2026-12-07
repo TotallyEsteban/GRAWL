@@ -1,0 +1,76 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/captain.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
+
+# keep source and config out of public view
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/_source/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/join"
+  to = "/join.html"
+  status = 200
+[[redirects]]
+  from = "/rules"
+  to = "/rules.html"
+  status = 200
+[[redirects]]
+  from = "/academy"
+  to = "/academy.html"
+  status = 200
+[[redirects]]
+  from = "/rankings"
+  to = "/rankings.html"
+  status = 200
+[[redirects]]
+  from = "/waiver"
+  to = "/waiver.html"
+  status = 200
+[[redirects]]
+  from = "/captain"
+  to = "/captain.html"
+  status = 200
+[[redirects]]
+  from = "/callout"
+  to = "/community.html#callout"
+  status = 302
+[[redirects]]
+  from = "/refs"
+  to = "/refs.html"
+  status = 200

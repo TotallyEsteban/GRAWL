@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRAWL Academy — Technique &amp; Training</title>
+<meta name="description" content="GRAWL Academy: arm wrestling technique (toproll, hook, press), drills, 8 and 12-week programs, crew ranks, injury prevention and referee/coach certification.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+.dod{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.dod .big{font:800 64px "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--red);line-height:1}
+.ranks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.rank{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px}
+.rank .bar{height:8px;border-radius:2px;margin-bottom:10px}
+.rank ul{padding-left:0;list-style:none;margin:8px 0 0;font-size:15px}.rank li{display:flex;gap:8px;margin-bottom:6px}.rank input{width:20px;min-height:20px;flex:none;margin-top:3px}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);width:0}
+.tech{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.drill{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px}
+.drill b{display:block}.drill .small{margin:6px 0 0}
+.week{border-left:3px solid var(--red);padding-left:14px;margin-bottom:16px}
+</style>
+<section class="band case"><div class="wrap">
+<h1>GRAWL Academy</h1>
+<p class="lead mute">Strength wins pulls between equals. Technique wins pulls when you're not equal. Learn the game from the grip up, track your rank, and train safely.</p>
+<div class="row"><a class="btn" href="#programs">Start the 8-week program</a><a class="btn ghost" href="#drills">Drill library</a><a class="btn ghost" href="#trainer">Launch Trainer</a><a class="btn ghost" href="refs.html">Referee Academy</a><a class="btn ghost" href="#safety">Safety first</a></div>
+</div></section>
+
+<section class="band paper"><div class="wrap dod">
+<div class="big" id="dodn">01</div>
+<div><span class="tag">Drill of the day</span><h3 id="dodt" style="margin-top:10px">Loading…</h3><p id="dodd" class="mute" style="margin:0"></p></div>
+</div></section>
+
+<section class="band" id="ranks"><div class="wrap">
+<h2>Crew ranks</h2>
+<p>Six ranks, named for how a crew is built. Tick skills off as your coach or captain signs them — your progress saves on this device.</p>
+<div class="row" style="margin-bottom:14px"><div class="prog" style="flex:1;min-width:180px"><i id="pbar"></i></div><b id="ptxt">0%</b></div>
+<div class="ranks" id="ranklist"></div>
+</div></section>
+
+<section class="band paper" id="technique"><div class="wrap">
+<h2>The core techniques</h2>
+<div class="tech">
+<div class="card"><h3>Toproll</h3><p><b>Outside game.</b> Rise up over the top of their hand, pronate (turn your hand palm-down), and pull back toward your body to peel their fingers open. Leverage beats raw power.</p><p class="small mute">Builds on: rising, pronation, back pressure. Best against bigger arms and hookers who can't hold wrist.</p></div>
+<div class="card"><h3>Hook</h3><p><b>Inside game.</b> Cup your wrist, supinate (turn palm toward you), pull your hand in close and drive with biceps and side pressure. A war of wrists and arms.</p><p class="small mute">Builds on: cupping, supination, biceps at 90°. Shoulder stays behind the hand.</p></div>
+<div class="card"><h3>Press</h3><p><b>Finishing move.</b> Turn your body in, bring your shoulder over the hand and drive with your triceps and chest. Use it to finish, not to start.</p><p class="small mute">Highest injury risk if done badly — keep the elbow on the pad and your eyes on your hand.</p></div>
+<div class="card"><h3>King's move</h3><p><b>Hook-to-press transition.</b> Go hook, move your elbow and body toward your hand, then press. Protects your arm while you finish.</p><p class="small mute">Rank: Lead and up.</p></div>
+<div class="card"><h3>Posting the hand</h3><p><b>Defence.</b> Bring your hand to your face, fold the arm and hold it near your body, so they have to beat your whole frame not just your wrist.</p><p class="small mute">Pairs with hook. Teaches you to not panic when losing.</p></div>
+<div class="card"><h3>Side pressure</h3><p><b>The engine.</b> Pulling across the table toward your pin pad with your lats and shoulder. Every style needs it.</p><p class="small mute">Train with bands and cable "table pulls".</p></div>
+</div></div></section>
+
+<section class="band" id="drills"><div class="wrap">
+<h2>Drill library</h2>
+<p>Filter by what you're building. Most need only a band, a handle or a loading pin — the stuff already in the truck.</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="drillgrid"></div>
+</div></section>
+
+<section class="band paper" id="programs"><div class="wrap grid two">
+<div><h2>8-week starter program</h2>
+<p>For novices. Two table sessions + two strength sessions a week. Never max out on the table in weeks 1–3. Full printable version comes with the <a href="join.html">free starter kit</a>.</p>
+<div class="week"><b>Weeks 1–2 · Foundations</b><p class="small">Grip and set-up reps with a partner at 30% effort. Wrist curls, reverse curls, pronation and cupping with light bands. Learn the safety position cold.</p></div>
+<div class="week"><b>Weeks 3–4 · Connective tissue</b><p class="small">High-rep, low-load tendon work (20–30 reps). Hammer curls, rising, side-pressure band pulls. Table: hold positions for 5–10 seconds, no "GO".</p></div>
+<div class="week"><b>Weeks 5–6 · Positions</b><p class="small">Static holds in hook and toproll at 60% with a partner. Back pressure rows. Learn the start timing with the ref caller.</p></div>
+<div class="week"><b>Week 7 · Live pulls</b><p class="small">Refereed practice pulls at 80%, rest 3+ minutes between. Stop the moment anything feels sharp.</p></div>
+<div class="week"><b>Week 8 · Deload + first meetup</b><p class="small">Half volume. Weigh in, sign the waiver, and pull at your chapter night in Novice.</p></div>
+</div>
+<div><h2>12-week competitor block</h2>
+<p>For Amateur and up, built around a target event.</p>
+<div class="week"><b>Weeks 1–4 · Build</b><p class="small">Heavier specific work: cupping 6–10 reps, pronation, rising, back pressure. Table sparring twice a week.</p></div>
+<div class="week"><b>Weeks 5–8 · Strength</b><p class="small">Heavy singles and doubles in your main style. Add a counter-style session weekly so you're not one-dimensional.</p></div>
+<div class="week"><b>Weeks 9–11 · Peak</b><p class="small">Pull against bigger and better partners. Rehearse the full match: weigh-in, warm-up, grip fights, straps.</p></div>
+<div class="week"><b>Week 12 · Taper</b><p class="small">Light, fast, technical. Two days off before the event.</p></div>
+<p class="small mute">Log every session in the <a href="tools.html#log">training log</a> — it tracks your streak.</p>
+</div></div></section>
+
+<section class="band paper" id="trainer"><div class="wrap grid two">
+<div><span class="tag">New · GRAWL-T2</span><h2 style="margin-top:12px">The Launch Trainer</h2>
+<p>A training lever that bolts onto a GRAWL table where the opponent's elbow pad goes. It pivots exactly where their elbow would be, so the handle travels the same arc a real hand does — from the start down to your pin pad. Load it with plates on a cable, bands, or both. An inline peak-hold scale shows the pounds you put out.</p>
+<ul><li><b>Launch hits</b> — explode off a GO call into a stop pin at 30°. Fast-twitch, reaction, the start.</li>
+<li><b>Isometric ladder</b> — lock the lever at 0°, 15°, 30°, 45° and pull max. Your strength by position, in pounds.</li>
+<li><b>Contrast pairs</b> — one heavy isometric, then fast hits. Heavy primes fast.</li>
+<li><b>Band speed + heavy drives</b> — speed where it's light, overload through the arc.</li>
+<li><b>Style heads</b> — offset handle tilts toward pronation (toproll) or supination (hook).</li></ul>
+<div class="row"><a class="btn" href="downloads/GRAWL-Launch-Trainer-Spec.pdf">Spec + program (PDF)</a><a class="btn ghost" href="tools.html#force">Force Tracker</a></div></div>
+<div class="card"><h3>Trainer rules</h3>
+<p class="small">Two sessions a week, 48 hours apart. Warm up first. Always set a stop pin for launch work. Same safety position as a real pull — eyes on your hand, shoulder behind it. Novices: isometric tests, band speed and light launch hits only for the first 8 weeks.</p>
+<h3>Progress by the numbers</h3>
+<p class="small">Add 2.5–5 lb to launch hits only when every rep stays fast. Re-test isometrics every 4th week and log them in the Force Tracker — the chart is your scoreboard.</p>
+<p class="small mute">Members get the full spec and program in the free starter kit.</p></div>
+</div></section>
+
+<section class="band case" id="safety"><div class="wrap grid two">
+<div><h2>Safety first — read this before you pull</h2>
+<p>Arm wrestling's worst injury is a spiral fracture of the upper arm (humerus). It mostly happens when a puller turns their body away from their own arm while it's being driven back. You can prevent almost all of it.</p>
+<ul><li><b>Eyes on your hand.</b> Always.</li><li><b>Shoulder behind your hand.</b> Move your body toward your arm, never away.</li><li><b>If you're losing, lose.</b> Let the pin happen rather than twisting out.</li><li><b>Warm up</b> 10–15 minutes: bands, light wrist work, easy practice pulls.</li><li><b>Build tendons slowly.</b> Muscles adapt in weeks; tendons and elbows take months.</li></ul></div>
+<div><h3>Stop and get checked if you have</h3><p>a pop or crack in the arm, sudden sharp pain, numbness or tingling in the hand, pain on the inside of the elbow that doesn't settle with rest, or swelling that keeps growing.</p>
+<p class="mute small">This academy is general training information, not medical advice. If you have a past injury, joint condition or heart condition, check with a doctor or physical therapist before training hard.</p></div>
+</div></section>
+
+<section class="band" id="coach"><div class="wrap grid two">
+<div><h2>Referee &amp; coach certification</h2>
+<p><b>Referee:</b> the full course lives in the <a href="refs.html">Referee Academy</a> — eight lessons, a rules quiz, 10 supervised matches, three levels. Free for members.</p>
+<p><b>Coach (Level 1):</b> for Rigger rank and up. Teaching the six core techniques, safe progressions, and running a novice clinic.</p>
+<p><b>Clinics:</b> want the founding crew to run a clinic at your venue, gym or union hall? Ask here too.</p></div>
+<form class="f card" name="certification" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="certification"><p hidden><label>Skip <input name="bot-field"></label></p>
+<div class="f2"><div class="field"><label for="r-name">Name</label><input id="r-name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" required autocomplete="email"></div></div>
+<div class="field"><label for="r-type">I want</label><select id="r-type" name="track"><option>Referee Level 1</option><option>Coach Level 1</option><option>A clinic at my venue</option></select></div>
+<div class="field"><label for="r-ch">Chapter / city</label><input id="r-ch" name="chapter"></div>
+<div class="field"><label for="r-exp">Experience</label><textarea id="r-exp" name="experience" placeholder="How long you've pulled, refs you've done, events…"></textarea></div>
+<button class="btn" type="submit">Apply</button></form>
+</div></section>
+
+<script src="app.js"></script>
+<script>
+{
+const RANKS=[["Swing","#c9c5bc",["Signed waiver + safety talk","Correct set-up and grip","Knows the start command"]],
+["Hand","#8a9099",["Pulled 3 chapter nights","Basic hook hold","Basic toproll hold","Warm-up routine"]],
+["Lead","#3b82f6",["10 refereed matches","Hook → post defence","King's move","Can explain all fouls"]],
+["Rigger","#16a34a",["Podium at chapter level","Both arms ranked","Ref Level 1","Counter-style plan"]],
+["Head of Dept","#e2231a",["State podium","Coach Level 1","Ran a novice clinic"]],
+["Road Boss","#141414",["Regional or national podium","Captained a chapter","Mentored 5 pullers to Hand"]]];
+const done=store.get("ranks",{});
+const rl=document.getElementById("ranklist");
+const draw=()=>{rl.innerHTML=RANKS.map(([n,c,s],i)=>`<div class="rank"><div class="bar" style="background:${c}"></div><b>${i+1}. ${n}</b><ul>${s.map((x,j)=>{const k=i+"-"+j;return `<li><input type="checkbox" id="k${k}" data-k="${k}" ${done[k]?"checked":""}><label for="k${k}" style="font-weight:400;margin:0">${x}</label></li>`}).join("")}</ul></div>`).join("");
+const tot=RANKS.reduce((a,r)=>a+r[2].length,0),n=Object.values(done).filter(Boolean).length,p=Math.round(n/tot*100);
+document.getElementById("pbar").style.width=p+"%";document.getElementById("ptxt").textContent=p+"%"};
+rl.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){done[k]=e.target.checked;store.set("ranks",done);draw()}});draw();
+
+const D=[["Band pronation","wrist","Anchor a band low, grab the handle, rotate palm-down against it. 3×20 each arm.","band"],
+["Cupping curls","wrist","Wrist curl with a thick handle, curl the hand toward the forearm. 4×12.","handle"],
+["Rising","wrist","Lift the hand thumb-side up toward the ceiling against a loading pin or band. 3×15.","pin"],
+["Back pressure rows","back","Single-arm cable or band row with a pronated, risen hand. 4×10.","band"],
+["Table pulls","side","Cable or band at table height, pull across toward your pin pad. 4×8 heavy.","band"],
+["Static hook hold","table","With a partner at 60%, hold hook position 10 s. 6 reps.","partner"],
+["Static toproll hold","table","With a partner, hold a risen, pronated top position 10 s. 6 reps.","partner"],
+["Hammer curls","arm","Neutral-grip curls for brachioradialis. 3×12.","dumbbell"],
+["Finger rolls","grip","Let the bar roll to fingertips, then roll back. 3×15.","barbell"],
+["Thick-bar holds","grip","Hold a fat-gripped bar or loaded handle for 20–30 s. 4 sets.","handle"],
+["Start timing","table","Ref caller on random delay, react on GO only. 10 clean starts.","app"],
+["Tendon pump","recovery","Very light band curls, 50+ reps, slow. Day after heavy sessions.","band"],
+["Post drill","table","Partner drives you back, you fold and post the hand to your face. 5 reps each side.","partner"],
+["Shoulder Y-T-W","recovery","Light plates or bands, face down. 2 rounds of 10 each.","band"]];
+const tags=["all",...new Set(D.map(d=>d[1]))];let cur=store.get("drillTag","all");
+const chips=document.getElementById("chips"),g=document.getElementById("drillgrid");
+const show=()=>{chips.innerHTML=tags.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===cur}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("");
+g.innerHTML=D.filter(d=>cur==="all"||d[1]===cur).map(d=>`<div class="drill"><span class="tag alt">${d[1]}</span><b style="margin-top:8px">${d[0]}</b><p class="small">${d[2]}</p><p class="small mute">Gear: ${d[3]}</p></div>`).join("")};
+chips.addEventListener("click",e=>{const t=e.target.dataset.t;if(t){cur=t;store.set("drillTag",t);show()}});show();
+const now=new Date(),day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),d=D[day%D.length];
+document.getElementById("dodn").textContent=String(day%D.length+1).padStart(2,"0");document.getElementById("dodt").textContent=d[0];document.getElementById("dodd").textContent=d[2];
+}
+</script>
+</body></html>

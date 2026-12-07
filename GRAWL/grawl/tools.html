@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools — GRAWL</title>
+<meta name="description" content="Free arm wrestling tools: bracket builder, ranking calculator, weight class finder, Ready-Go referee caller and training log with streaks.">
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<style>
+.jump{display:flex;gap:8px;flex-wrap:wrap}.band.case .jump a{color:#fff;background:#26282b;color:#fff;text-decoration:none;padding:10px 14px;border-radius:4px;font-weight:600}
+.tool{scroll-margin-top:80px}
+.br{display:flex;gap:18px;overflow-x:auto;padding-bottom:10px}
+.rd{display:flex;flex-direction:column;justify-content:space-around;gap:12px;min-width:190px}
+.m{border:1px solid var(--line);border-radius:4px;background:var(--paper);overflow:hidden}
+.m button{display:flex;justify-content:space-between;width:100%;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--ink);font:600 15px Barlow,sans-serif;text-align:left;cursor:pointer}
+.m button+button{border-top:1px solid var(--line)}.m button.w{background:var(--red);color:#fff}.m button:disabled{color:var(--mute);cursor:default}
+.res{font:800 clamp(40px,8vw,72px) "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--red);line-height:1}
+.go{display:grid;place-items:center;min-height:240px;border-radius:6px;background:var(--case);color:#fff;font:800 clamp(56px,14vw,140px) "Big Shoulders Stencil Display",Impact,sans-serif;user-select:none}
+.go.hot{background:var(--red)}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.prc{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px}.prc b{display:block;font:800 34px "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px}.cal i{aspect-ratio:1;border-radius:3px;background:var(--line)}.cal i.on{background:var(--red)}
+</style>
+<section class="band case"><div class="wrap">
+<h1>The toolbox</h1>
+<p class="lead mute">Everything a captain or puller needs on a phone at the table. Your brackets, logs and settings save on this device, so come back any time.</p>
+<nav class="jump" aria-label="Tools"><a href="#bracket">Bracket builder</a><a href="#elo">Ranking calculator</a><a href="#classfinder">Class finder</a><a href="#ref">Ref caller</a><a href="#log">Training log</a><a href="#force">Force Tracker</a><a href="community.html#callout">Callout card</a></nav>
+</div></section>
+
+<section class="band tool" id="bracket"><div class="wrap">
+<h2>Bracket builder</h2>
+<p>One name per line, in seed order (top seed first). Tap a name to advance them. Byes fill automatically.</p>
+<div class="grid two">
+<div><div class="field"><label for="bn">Pullers</label><textarea id="bn" rows="8">Big Mike
+Marco
+Dana
+Tee
+Jules
+Danny
+Chris
+Ray</textarea></div>
+<div class="field"><label for="bt">Bracket title</label><input id="bt" value="Orlando Chapter Night · Right arm · Middleweight"></div>
+<div class="row"><button class="btn" id="bmake" type="button">Build bracket</button><button class="btn ghost" id="bshuf" type="button">Shuffle</button><button class="btn ghost" id="bshare" type="button">Share results</button></div>
+<p class="sample" style="margin-top:8px">Sample names — replace with your crew.</p></div>
+<div><h3 id="btitle"></h3><p id="bchamp" class="mute"></p></div></div>
+<div class="br" id="bout"></div>
+</div></section>
+
+<section class="band paper tool" id="elo"><div class="wrap grid two">
+<div><h2>Ranking calculator</h2><p>Elo-style pull rating. Everyone starts at 1200. Upsets move the needle more than expected wins.</p>
+<div class="f2"><div class="field"><label for="ea">Winner's rating</label><input id="ea" type="number" inputmode="numeric" value="1200"></div>
+<div class="field"><label for="eb">Loser's rating</label><input id="eb" type="number" inputmode="numeric" value="1350"></div>
+<div class="field"><label for="ek">Event tier</label><select id="ek"><option value="24">Chapter (K 24)</option><option value="32" selected>State (K 32)</option><option value="40">Regional (K 40)</option><option value="48">National / World (K 48)</option></select></div></div></div>
+<div><p class="mute">Winner moves</p><div class="res" id="eout">+0</div><p id="edet" class="mute"></p></div>
+</div></section>
+
+<section class="band tool" id="classfinder"><div class="wrap grid two">
+<div><h2>Weight class finder</h2>
+<div class="f2"><div class="field"><label for="cw">Body weight</label><input id="cw" type="number" inputmode="decimal" value="190"></div>
+<div class="field"><label for="cu">Units</label><select id="cu"><option>lb</option><option>kg</option></select></div>
+<div class="field"><label for="cd">Bracket</label><select id="cd"><option value="m">Open (men)</option><option value="w">Women</option></select></div>
+<div class="field"><label for="ca">Age</label><input id="ca" type="number" inputmode="numeric" value="35"></div></div></div>
+<div><p class="mute">You pull in</p><div class="res" id="cout">—</div><p id="cdet"></p></div>
+</div></section>
+
+<section class="band case tool" id="ref"><div class="wrap grid two">
+<div><h2>"Ready… GO" ref caller</h2><p class="mute">Practise starts like a real referee: a random delay between "Ready" and "GO" so you react, not guess. Speaks out loud where your phone allows, flashes red on GO.</p>
+<div class="f2"><div class="field"><label for="rmin" style="color:#fff">Shortest delay (s)</label><input id="rmin" type="number" value="1" step="0.5"></div>
+<div class="field"><label for="rmax" style="color:#fff">Longest delay (s)</label><input id="rmax" type="number" value="3.5" step="0.5"></div></div>
+<div class="row"><button class="btn" id="rgo" type="button">Start a call</button><label class="check" style="color:#fff"><input type="checkbox" id="rvoice" checked> Voice</label></div>
+<p id="rstat" class="mute small" style="margin-top:10px">Starts this session: 0</p></div>
+<div class="go" id="rbox" aria-live="assertive">SET</div>
+</div></section>
+
+<section class="band tool" id="log"><div class="wrap grid two">
+<div><h2>Training log</h2><p>Log a session in seconds. Your streak and last 28 days show on the right. Saves on this device.</p>
+<form id="lf"><div class="f2"><div class="field"><label for="ld">Date</label><input id="ld" type="date" required></div>
+<div class="field"><label for="lt">Type</label><select id="lt"><option>Table practice</option><option>Strength</option><option>Tendon / recovery</option><option>Chapter night</option><option>Competition</option></select></div>
+<div class="field"><label for="lm">Minutes</label><input id="lm" type="number" inputmode="numeric" value="45"></div>
+<div class="field"><label for="lr">How did the arm feel? (1–5)</label><select id="lr"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></div></div>
+<div class="field"><label for="ln">Notes</label><input id="ln" placeholder="Toproll felt stronger, elbow fine"></div>
+<div class="row"><button class="btn" type="submit">Log session</button><button class="btn ghost" type="button" id="lcopy">Copy log</button></div></form></div>
+<div><p class="mute">Current streak (weeks with 2+ sessions)</p><div class="res" id="lstreak">0</div>
+<div class="cal" id="lcal" aria-label="Last 28 days" style="margin:16px 0"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Type</th><th class="n">Min</th><th>Arm</th><th></th></tr></thead><tbody id="lbody"></tbody></table></div>
+<p id="lempty" class="mute">No sessions yet — log your first one.</p></div>
+</div></section>
+
+<section class="band paper tool" id="force"><div class="wrap">
+<h2>Force Tracker</h2>
+<p>Log peak pounds from the Launch Trainer scale. Your best numbers, your launch-hit load, and a chart of every test — saved on this device. <a href="academy.html#trainer">What's the Launch Trainer?</a></p>
+<div class="grid two">
+<form id="ff"><div class="f2">
+<div class="field"><label for="fd">Date</label><input id="fd" type="date" required></div>
+<div class="field"><label for="farm">Arm</label><select id="farm"><option value="R">Right</option><option value="L">Left</option></select></div>
+<div class="field"><label for="ft">Test</label><select id="ft"><option>Isometric 0°</option><option>Isometric 15°</option><option>Isometric 30°</option><option>Isometric 45°</option><option>Isometric 60°</option><option>Launch hit load</option><option>Heavy drive load</option></select></div>
+<div class="field"><label for="fe">Cable eye</label><select id="fe"><option value="12">12" (1:1)</option><option value="8">8"</option><option value="4">4"</option></select></div>
+<div class="field"><label for="fh">Handle</label><select id="fh"><option>H1 fixed</option><option>H2 spin</option><option>H3 thick</option><option>H4 offset</option><option>H5 strap</option></select></div>
+<div class="field"><label for="fl">Scale reading (lb)</label><input id="fl" type="number" inputmode="decimal" step="0.5" required></div></div>
+<p class="small mute" id="fcalc">Force at the handle: —</p>
+<div class="row"><button class="btn" type="submit">Log it</button><button class="btn ghost" type="button" id="fcopy">Copy log</button></div></form>
+<div><div class="grid" id="fpr" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px"></div>
+<p id="fload" style="margin-top:14px"></p></div></div>
+<div class="row" style="margin-top:20px"><label for="fview" style="margin:0">Chart</label><select id="fview" style="max-width:220px"></select></div>
+<div class="fig" style="min-height:240px;margin-top:10px"><svg id="fchart" aria-label="Force over time"></svg></div>
+<p id="fempty" class="mute">No tests yet — log your first isometric at 0°.</p>
+</div></section>
+
+<script src="app.js"></script>
+<script>
+{
+/* Bracket */
+const $=id=>document.getElementById(id);let B=store.get("bracket",null);
+const build=()=>{let names=$("bn").value.split("\n").map(s=>s.trim()).filter(Boolean);if(names.length<2){toast("Need at least 2 pullers");return}
+let n=1;while(n<names.length)n*=2;const seeds=[1];while(seeds.length<n){const L=seeds.length*2+1;seeds.splice(0,seeds.length,...seeds.flatMap(s=>[s,L-s]))}
+const slot=seeds.map(s=>names[s-1]||"BYE");const r0=[];for(let i=0;i<n;i+=2)r0.push({a:slot[i],b:slot[i+1],w:null});
+const rounds=[r0];while(rounds[rounds.length-1].length>1)rounds.push(Array.from({length:rounds[rounds.length-1].length/2},()=>({a:null,b:null,w:null})));
+B={title:$("bt").value,rounds};auto();save();render()};
+/* recompute every later round from the winners before it; drop winners no longer in their match */
+const auto=()=>{B.rounds.forEach((r,ri)=>r.forEach((m,mi)=>{if(ri>0){const pv=B.rounds[ri-1];m.a=pv[mi*2].w;m.b=pv[mi*2+1].w}
+if(m.w&&m.w!==m.a&&m.w!==m.b)m.w=null;if(!m.w&&m.a&&m.b){if(m.b==="BYE")m.w=m.a;else if(m.a==="BYE")m.w=m.b}}))};
+const pick=(ri,mi,side)=>{const m=B.rounds[ri][mi],p=m[side];if(!p||p==="BYE"||!m.a||!m.b)return;m.w=p;auto();save();render()};
+const lbl=(r,t)=>r===t-1?"Final":r===t-2?"Semis":"Round "+(r+1);
+const render=()=>{if(!B)return;$("btitle").textContent=B.title;const t=B.rounds.length,ch=B.rounds[t-1][0].w;$("bchamp").textContent=ch?"Champion: "+ch:"Tap names to advance winners.";
+$("bout").innerHTML=B.rounds.map((r,ri)=>`<div class="rd"><b class="small">${lbl(ri,t)}</b>${r.map((m,mi)=>`<div class="m">${["a","b"].map(s=>`<button type="button" data-r="${ri}" data-m="${mi}" data-s="${s}" class="${m.w&&m.w===m[s]?"w":""}" ${!m[s]||m[s]==="BYE"?"disabled":""}>${esc(m[s]||"—")}</button>`).join("")}</div>`).join("")}</div>`).join("")};
+const save=()=>store.set("bracket",B);
+$("bout").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(b)pick(+b.dataset.r,+b.dataset.m,b.dataset.s)});
+$("bmake").onclick=build;$("bshuf").onclick=()=>{const a=$("bn").value.split("\n").filter(s=>s.trim());for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}$("bn").value=a.join("\n");build()};
+$("bshare").onclick=()=>{if(!B)return;const t=B.rounds.length;let txt=`${B.title}\n`;B.rounds.forEach((r,ri)=>{txt+=`\n${lbl(ri,t)}:\n`+r.filter(m=>m.a&&m.b&&m.a!=="BYE"&&m.b!=="BYE").map(m=>`  ${m.a} vs ${m.b}${m.w?" → "+m.w:""}`).join("\n")});shareIt("GRAWL bracket",txt+"\n\nRun yours:",location.href.split("#")[0]+"#bracket")};
+if(B){$("bt").value=B.title;render()}else build();
+/* Elo */
+const elo=()=>{const a=+$("ea").value||1200,b=+$("eb").value||1200,k=+$("ek").value,ex=1/(1+10**((b-a)/400)),d=Math.round(k*(1-ex));$("eout").textContent="+"+d;$("edet").textContent=`Expected win chance was ${Math.round(ex*100)}%. New ratings: winner ${a+d}, loser ${b-d}.`};
+["ea","eb","ek"].forEach(i=>$(i).addEventListener("input",elo));elo();
+/* Class finder */
+const M=[[155,"Lightweight"],[175,"Welterweight"],[198,"Middleweight"],[220,"Light heavy"],[242,"Heavyweight"],[1e9,"Super heavy"]],W=[[132,"Lightweight"],[154,"Middleweight"],[176,"Heavyweight"],[1e9,"Super heavy"]];
+const cf=()=>{let w=+$("cw").value;if($("cu").value==="kg")w*=2.20462;const list=$("cd").value==="m"?M:W,c=list.find(x=>w<=x[0]),age=+$("ca").value;
+$("cout").textContent=c?c[1]:"—";const next=list[list.indexOf(c)+1];const lim=c[0]<1e9?`Limit ${c[0]} lb — you're ${(c[0]-w).toFixed(1)} lb under.`:"No upper limit.";
+$("cdet").textContent=`${lim} ${age>=50?"Also eligible: Masters 50+ and 40+.":age>=40?"Also eligible: Masters 40+.":""} New to pulling? Start in Novice.`;store.set("cf",{w:$("cw").value,u:$("cu").value,d:$("cd").value,a:$("ca").value})};
+const cs=store.get("cf",null);if(cs){$("cw").value=cs.w;$("cu").value=cs.u;$("cd").value=cs.d;$("ca").value=cs.a}
+["cw","cu","cd","ca"].forEach(i=>$(i).addEventListener("input",cf));cf();
+/* Ref caller */
+let starts=0,busy=false;const say=t=>{if(!$("rvoice").checked||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)};
+let ac;const beep=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.value=.2;o.start();o.stop(ac.currentTime+.18)}catch(e){}};
+$("rgo").onclick=()=>{if(busy)return;busy=true;const bx=$("rbox");bx.classList.remove("hot");bx.textContent="READY…";say("Ready");beep();
+const lo=Math.max(.5,+$("rmin").value||1),hi=Math.max(lo,+$("rmax").value||3.5),d=(lo+Math.random()*(hi-lo))*1000;
+setTimeout(()=>{bx.textContent="GO!";bx.classList.add("hot");say("Go");beep();starts++;$("rstat").textContent="Starts this session: "+starts;setTimeout(()=>{bx.classList.remove("hot");bx.textContent="SET";busy=false},1800)},d)};
+/* Training log */
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+$("ld").value=today();let L=store.get("log",[]);
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const lrender=()=>{L.sort((a,b)=>b.d.localeCompare(a.d));$("lempty").hidden=L.length>0;
+$("lbody").innerHTML=L.slice(0,12).map((x,i)=>`<tr><td>${esc(x.d)}</td><td>${esc(x.t)}${x.n?`<br><span class="small mute">${esc(x.n)}</span>`:""}</td><td class="n">${esc(x.m)}</td><td>${esc(x.r)}/5</td><td><button class="btn ghost" style="min-height:36px;padding:4px 10px" data-del="${i}" type="button">Remove</button></td></tr>`).join("");
+const now=new Date();now.setHours(0,0,0,0);const set=new Set(L.map(x=>x.d));let cells="";for(let i=27;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;cells+=`<i class="${set.has(k)?"on":""}" title="${k}"></i>`}$("lcal").innerHTML=cells;
+let streak=0;for(let w=0;w<104;w++){const end=new Date(now);end.setDate(end.getDate()-w*7);const st=new Date(end);st.setDate(st.getDate()-6);const c=L.filter(x=>{const d=parse(x.d);return d>=st&&d<=end}).length;if(c>=2)streak++;else if(w>0)break}$("lstreak").textContent=streak};
+$("lf").addEventListener("submit",e=>{e.preventDefault();L.push({d:$("ld").value,t:$("lt").value,m:$("lm").value,r:$("lr").value,n:$("ln").value});store.set("log",L);$("ln").value="";lrender();toast("Session logged")});
+$("lbody").addEventListener("click",e=>{const i=e.target.dataset.del;if(i!==undefined){L.splice(+i,1);store.set("log",L);lrender()}});
+$("lcopy").onclick=()=>copyText(L.map(x=>`${x.d}\t${x.t}\t${x.m} min\tarm ${x.r}/5\t${x.n||""}`).join("\n")||"No sessions yet");
+lrender();
+}
+/* Force tracker */
+{
+const $=id=>document.getElementById(id);let F=store.get("force",[]);
+const td=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};$("fd").value=td();
+const hf=(lb,eye)=>Math.round(lb*eye/12*10)/10;
+const calc=()=>{const v=+$("fl").value;$("fcalc").textContent=v?`Force at the handle ≈ ${hf(v,+$("fe").value)} lb`:"Force at the handle: —"};["fl","fe"].forEach(i=>$(i).addEventListener("input",calc));
+const tests=()=>[...new Set(F.map(x=>x.t+"|"+x.a))];
+const draw=()=>{const arm=$("farm").value;const best=t=>Math.max(0,...F.filter(x=>x.t===t&&x.a===arm).map(x=>x.f));
+const iso=["Isometric 0°","Isometric 15°","Isometric 30°","Isometric 45°"];
+$("fpr").innerHTML=iso.map(t=>`<div class="prc"><span class="small mute">${t.replace("Isometric ","Iso ")} · ${arm==="R"?"right":"left"}</span><b>${best(t)||"—"}</b><span class="small mute">best lb</span></div>`).join("");
+const b0=best("Isometric 0°");$("fload").innerHTML=b0?`<b>Your launch-hit load:</b> ${Math.round(b0*.3)}–${Math.round(b0*.5)} lb at the 12" eye (30–50% of your 0° isometric). <b>Heavy drives:</b> ${Math.round(b0*.7)}–${Math.round(b0*.85)} lb.`:"Log an isometric at 0° to get your launch-hit and heavy-drive loads.";
+const opts=tests();const cur=$("fview").value;$("fview").innerHTML=opts.map(o=>{const[t,a]=o.split("|");return `<option value="${esc(o)}">${esc(t)} · ${a==="R"?"Right":"Left"}</option>`}).join("");
+if(opts.includes(cur))$("fview").value=cur;else if(opts.includes("Isometric 0°|"+arm))$("fview").value="Isometric 0°|"+arm;
+$("fempty").hidden=F.length>0;chart()};
+const sv=$("fchart");const chart=()=>{const v=$("fview").value;if(!v){sv.innerHTML="";return}const[t,a]=v.split("|");const pts=F.filter(x=>x.t===t&&x.a===a).sort((p,q)=>p.d.localeCompare(q.d));
+const W=sv.clientWidth,H=sv.clientHeight;if(!W||!pts.length){sv.innerHTML="";return}
+const ys=pts.map(p=>p.f),mn=Math.min(...ys)*.9,mx=Math.max(...ys)*1.05||1,L=44,R=16,T=16,Bm=30;
+const x=i=>pts.length<2?L+(W-L-R)/2:L+i*(W-L-R)/(pts.length-1),y=v=>T+(1-(v-mn)/(mx-mn||1))*(H-T-Bm);
+const ticks=[mn,(mn+mx)/2,mx].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="currentColor" opacity=".6">${Math.round(v)}</text>`).join("");
+const first=pts[0].f,last=pts[pts.length-1].f,ch=Math.round((last-first)/first*100);
+sv.innerHTML=ticks+`<polyline fill="none" stroke="#e2231a" stroke-width="3" points="${pts.map((p,i)=>x(i)+","+y(p.f)).join(" ")}"/>`+pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.f)}" r="4" fill="#e2231a"><title>${esc(p.d)}: ${p.f} lb</title></circle>`).join("")+
+`<text x="${L}" y="${H-8}" font-size="12" fill="currentColor" opacity=".6">${esc(pts[0].d)}</text><text x="${W-R}" y="${H-8}" font-size="12" text-anchor="end" fill="currentColor" opacity=".6">${esc(pts[pts.length-1].d)}${pts.length>1?` · ${ch>=0?"+":""}${ch}% since first`:""}</text>`};
+const ro=new ResizeObserver(chart);ro.observe(sv);
+$("fview").addEventListener("change",chart);$("farm").addEventListener("change",draw);
+$("ff").addEventListener("submit",e=>{e.preventDefault();const lb=+$("fl").value;if(!lb)return;const prev=Math.max(0,...F.filter(x=>x.t===$("ft").value&&x.a===$("farm").value).map(x=>x.f));
+const f=hf(lb,+$("fe").value);F.push({d:$("fd").value,a:$("farm").value,t:$("ft").value,e:+$("fe").value,h:$("fh").value,lb,f});store.set("force",F);$("fview").value=$("ft").value+"|"+$("farm").value;draw();$("fl").value="";calc();
+toast(f>prev&&prev?`New PR: ${f} lb (+${Math.round((f-prev)*10)/10})`:"Logged")});
+$("fcopy").onclick=()=>copyText(F.map(x=>`${x.d}\t${x.a==="R"?"Right":"Left"}\t${x.t}\t${x.h}\teye ${x.e}"\tscale ${x.lb} lb\thandle ${x.f} lb`).join("\n")||"No tests yet");
+draw();
+}
+</script>
+</body></html>
